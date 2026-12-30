@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Receipt {{ t.reference_id }} — SpendSmart Bank{% endblock %}
+{% block page_title %}Transaction Receipt{% endblock %}
+{% block page_actions %}
+<a href="{% url 'upi:transactions' %}" class="btn vb-btn-outline btn-sm d-print-none"><i class="bi bi-arrow-left"></i> Back</a>
+{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="vb-receipt mx-auto">
+    <div class="vb-receipt-head">
+      <div class="vb-brand-dark"><i class="bi bi-bank"></i> Spend<span>Smart</span> Bank</div>
+      <div class="small text-muted">Transaction receipt</div>
+    </div>
+
+    <div class="text-center my-4">
+      <div class="vb-receipt-icon"><i class="bi bi-check-lg"></i></div>
+      <div class="fs-3 fw-bold mt-2 {% if t.is_debit %}text-danger{% else %}text-success{% endif %}">
+        {% if t.is_debit %}-{% else %}+{% endif %}₹{{ t.amount }}
+      </div>
+      <div class="text-muted small">{{ t.description }}</div>
+    </div>
+
+    <table class="vb-table-dense mb-3">
+      <tbody>
+        <tr><td class="text-muted">Reference ID</td><td class="fw-semibold">{{ t.reference_id }}</td></tr>
+        <tr><td class="text-muted">Date &amp; time</td><td>{{ t.timestamp|date:"d M Y, h:i:s A" }}</td></tr>
+        <tr><td class="text-muted">Type</td><td>{% if t.transaction_type == 'SEND' %}{% if t.is_debit %}Money Sent{% else %}Money Received{% endif %}{% else %}{{ t.get_transaction_type_display }}{% endif %}</td></tr>
+        <tr><td class="text-muted">Status</td><td><span class="vb-badge badge-status-{{ t.status }}">{{ t.status }}</span></td></tr>
+        {% if t.sender_account %}
+        <tr><td class="text-muted">From</td><td>{{ t.sender_account.user.get_full_name|default:t.sender_account.user.username }}<br><span class="text-muted small">{{ t.sender_account.upi_id }}</span></td></tr>
+        {% endif %}
+        {% if t.receiver_account %}
+        <tr><td class="text-muted">To</td><td>{{ t.receiver_account.user.get_full_name|default:t.receiver_account.user.username }}<br><span class="text-muted small">{{ t.receiver_account.upi_id }}</span></td></tr>
+        {% endif %}
+        {% if t.transaction_type == 'SEND' %}<tr><td class="text-muted">Category</td><td>{{ t.category_label }}</td></tr>{% endif %}
+        {% if t.note %}<tr><td class="text-muted">Note</td><td>{{ t.note }}</td></tr>{% endif %}
+        {% if t.balance_after is not None %}<tr><td class="text-muted">Your balance after</td><td>₹{{ t.balance_after }}</td></tr>{% endif %}
+      </tbody>
+    </table>
+
+    <div class="d-flex gap-2 justify-content-center d-print-none">
+      <button type="button" class="btn vb-btn-primary btn-sm" onclick="window.print()"><i class="bi bi-printer"></i> Print / Save as PDF</button>
+    </div>
+    <p class="text-muted text-center mt-3 mb-0" style="font-size:0.72rem;">This is a system-generated receipt from a simulated bank. No signature required.</p>
+  </div>
+</div>
+{% endblock %}

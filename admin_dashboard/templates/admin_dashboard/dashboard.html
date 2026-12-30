@@ -446,7 +446,7 @@
         <h6 class="mb-3">All Loan Applications</h6>
         <div class="table-responsive">
           <table class="table table-vb mb-0">
-            <thead><tr><th>App ID</th><th>Customer</th><th>Type</th><th>Amount</th><th>Tenure</th><th>Status</th><th>Applied</th><th>Actions</th></tr></thead>
+            <thead><tr><th>App ID</th><th>Customer</th><th>Type</th><th>Amount</th><th>Tenure</th><th>Status</th><th>EMI payment</th><th>Applied</th><th>Actions</th></tr></thead>
             <tbody>
               {% for loan in loans %}
               <tr>
@@ -465,6 +465,7 @@
                   <span class="vb-badge badge-status-{{ loan.status }}">{{ loan.get_status_display }}</span>
                   {% if loan.decision_reason %}<div class="text-muted" style="font-size:0.72rem;max-width:180px;">{{ loan.decision_reason }}</div>{% endif %}
                 </td>
+                <td class="small">{% with state=loan.repayment_state %}<span class="text-{{ state.1 }} fw-semibold">{{ state.0 }}</span>{% endwith %}</td>
                 <td class="small">{{ loan.applied_at|date:"d M Y" }}</td>
                 <td>
                   {% if loan.status == "PENDING" %}
@@ -483,7 +484,7 @@
                 </td>
               </tr>
               {% empty %}
-              <tr><td colspan="8" class="text-center text-muted py-3">No loans.</td></tr>
+              <tr><td colspan="9" class="text-center text-muted py-3">No loans.</td></tr>
               {% endfor %}
             </tbody>
           </table>
@@ -676,6 +677,22 @@ document.querySelectorAll('.vb-admin-rail .vb-rail-btn').forEach(function (btn) 
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
   }
+})();
+
+// Stay on the same tab and scroll position after any admin action
+document.addEventListener('submit', function (e) {
+  if (/\/freeze\//.test(e.target.action) && !confirm('Freeze this account? The customer cannot use it until unfrozen.')) {
+    e.preventDefault(); return;
+  }
+  const active = document.querySelector('.vb-admin-rail .vb-rail-btn.active');
+  if (active) sessionStorage.setItem('adminView', JSON.stringify({ tab: active.id, y: window.scrollY }));
+});
+(function () {
+  const saved = JSON.parse(sessionStorage.getItem('adminView') || 'null');
+  if (!saved) return;
+  sessionStorage.removeItem('adminView');
+  document.getElementById(saved.tab)?.click();
+  setTimeout(() => window.scrollTo(0, saved.y), 50);
 })();
 
 // Live user-table search

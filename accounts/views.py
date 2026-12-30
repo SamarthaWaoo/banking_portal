@@ -1,3 +1,4 @@
+from .validators import weak_pin
 from django.contrib.auth import login as auth_login, logout as auth_logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -207,6 +208,8 @@ def change_pin_view(request):
             else:
                 remaining_attempts = user.MAX_PIN_ATTEMPTS - user.failed_pin_attempts
                 error = f"Incorrect current PIN. {remaining_attempts} attempt(s) remaining."
+        elif PIN_RE.match(new_pin) and weak_pin(new_pin):
+            error = "This PIN is easy to guess. Avoid repeats (1111) or sequences (1234)."
         elif not PIN_RE.match(new_pin):
             error = "New PIN must be exactly 4 digits."
         elif new_pin != confirm_pin:
@@ -281,6 +284,8 @@ def forgot_pin_view(request):
             else:
                 remaining_attempts = user.MAX_PIN_ATTEMPTS - user.failed_pin_attempts
                 error = f"Incorrect answer to your security question. {remaining_attempts} attempt(s) remaining."
+        elif PIN_RE.match(new_pin) and weak_pin(new_pin):
+            error = "This PIN is easy to guess. Avoid repeats (1111) or sequences (1234)."
         elif not PIN_RE.match(new_pin):
             error = "New PIN must be exactly 4 digits."
         elif new_pin != confirm_pin:

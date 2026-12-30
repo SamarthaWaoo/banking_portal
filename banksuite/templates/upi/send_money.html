@@ -1,0 +1,460 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Send Money — SpendSmart Bank{% endblock %}
+{% block content %}
+<style>
+.vb-recipient-tabs { display: flex; border-bottom: 1px solid var(--vb-border); }
+.vb-recipient-tab {
+  flex: 1; text-align: center; padding: 0.55rem 0.5rem; font-size: 0.82rem;
+  color: #6B7280; cursor: pointer; border: none; background: transparent;
+  border-bottom: 2px solid transparent; font-weight: 500;
+}
+.vb-recipient-tab.active { color: var(--vb-navy); border-bottom-color: var(--vb-navy); }
+.vb-recipient-tab:not(:first-child) { border-left: 1px solid var(--vb-border); }
+.vb-recipient-panel { display: none; padding: 0.9rem 0; }
+.vb-recipient-panel.active { display: block; }
+.vb-recipient-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.5rem 0.15rem; border-top: 1px solid #F3F4F6; font-size: 0.85rem;
+}
+.vb-recipient-row:first-child { border-top: none; }
+.vb-recipient-row button.vb-pick-btn {
+  background: transparent; border: none; text-align: left; flex: 1;
+  padding: 0.15rem 0; color: #111827;
+}
+.vb-recipient-row .vb-pick-sub { color: #9CA3AF; font-size: 0.72rem; }
+</style>
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-7 col-xl-6">
+      <div class="vb-card p-4 p-lg-5">
+        <h4 class="vb-section-title mb-1">Send Money</h4>
+        <p class="text-muted small mb-4">Search, select, authorize — that's it.</p>
+
+        {% with user_account=request.user.accounts.first %}
+        {% if user_account and not user_account.is_approved %}
+        <div class="alert alert-warning d-flex align-items-start gap-3 mb-3">
+          <i class="bi bi-hourglass-split fs-5 mt-1 text-warning flex-shrink-0"></i>
+          <div>
+            <div class="fw-semibold">Profile Under Review — Payments Disabled</div>
+            <div class="small text-muted mt-1">Your account is awaiting admin approval. You can send money once your account is verified and activated.</div>
+          </div>
+        </div>
+        {% elif request.user.is_pin_locked %}
+        <div class="alert vb-alert-error mb-3">
+          <i class="bi bi-lock-fill"></i> Transfer access locked for
+          {{ request.user.pin_lock_remaining_seconds }}s. Too many wrong PINs.
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form method="post" id="sendForm">
+          {% csrf_token %}
+
+          <!-- From Account -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">From Account</label>
+            <select name="sender_account" id="senderAccount" class="form-select" required>
+              {% for acc in accounts %}
+              <option value="{{ acc.id }}">
+                {{ acc.get_account_type_display }} ···{{ acc.account_number|slice:"-4:" }}
+                (₹{{ acc.balance }})
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- RECIPIENT PICKER (tabbed: Search / Beneficiaries / Recent) -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold mb-1">Send To</label>
+            <div class="vb-data-card" style="border-radius:10px;">
+              <div class="vb-recipient-tabs">
+                <button type="button" class="vb-recipient-tab active" data-panel="panelSearch">Search</button>
+                <button type="button" class="vb-recipient-tab" data-panel="panelBeneficiaries">Beneficiaries</button>
+                <button type="button" class="vb-recipient-tab" data-panel="panelRecent">Recent</button>
+              </div>
+
+              <div class="px-3">
+                <!-- SEARCH PANEL -->
+                <div class="vb-recipient-panel active" id="panelSearch">
+                  <div style="position:relative;">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                      <input type="text" id="searchUser" class="form-control"
+                             placeholder="Type name, UPI ID, or nickname…"
+                             value="{{ prefill_receiver }}"
+                             autocomplete="off">
+                    </div>
+                    <!-- Live search dropdown -->
+                    <div id="suggestions" class="list-group shadow-sm mt-1"
+                         style="position:absolute;z-index:999;width:100%;display:none;max-height:260px;overflow-y:auto;">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SAVED BENEFICIARIES PANEL -->
+                <div class="vb-recipient-panel" id="panelBeneficiaries">
+                  {% if beneficiaries %}
+                  {% for ben in beneficiaries %}
+                  <div class="vb-recipient-row">
+                    <button type="button" class="vb-pick-btn beneficiary-btn"
+                            data-upi="{{ ben.account.upi_id }}"
+                            data-name="{{ ben.account.user.get_full_name|default:ben.nickname }}">
+                      <i class="bi bi-star-fill text-warning" style="font-size:0.72rem;"></i>
+                      {{ ben.nickname|default:ben.account.user.username|truncatechars:24 }}
+                      <div class="vb-pick-sub">{{ ben.account.upi_id }}</div>
+                    </button>
+                    <form method="post" action="{% url 'upi:remove_beneficiary' ben.id %}" class="ms-2">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-outline-danger" title="Remove">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </form>
+                  </div>
+                  {% endfor %}
+                  {% else %}
+                  <p class="text-muted small mb-2">No saved beneficiaries yet. Send money to someone and click Save to add them here.</p>
+                  {% endif %}
+                </div>
+
+                <!-- RECENT CONTACTS PANEL -->
+                <div class="vb-recipient-panel" id="panelRecent">
+                  {% if recent_contacts %}
+                  {% for rc in recent_contacts %}
+                  <div class="vb-recipient-row">
+                    <button type="button" class="vb-pick-btn recent-contact-btn"
+                            data-upi="{{ rc.contact_account.upi_id }}"
+                            data-name="{{ rc.contact_account.user.get_full_name|default:rc.contact_account.user.username }}">
+                      <i class="bi bi-person-circle text-secondary" style="font-size:0.78rem;"></i>
+                      {{ rc.contact_account.user.get_full_name|default:rc.contact_account.user.username }}
+                      <span class="vb-pick-sub" style="margin-left:4px;">{{ rc.last_used|date:"d M" }}</span>
+                      <div class="vb-pick-sub">{{ rc.contact_account.upi_id }}</div>
+                    </button>
+                  </div>
+                  {% endfor %}
+                  {% else %}
+                  <p class="text-muted small mb-2">No recent contacts yet.</p>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Hidden field sent to server -->
+          <input type="hidden" name="receiver_upi" id="receiverUpi"
+                 value="{{ prefill_receiver }}">
+
+          <!-- Verified payee card -->
+          <div id="payeeCard" class="alert vb-alert-success py-2 small mb-3 d-none">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <span>
+                <i class="bi bi-person-check-fill"></i>
+                Paying: <strong id="payeeName"></strong>
+                <span class="text-muted" id="payeeInfo"></span>
+              </span>
+              <button type="button" class="btn btn-sm btn-outline-warning"
+                      id="saveAsBenBtn" onclick="showSaveBenForm()"
+                      title="Save as beneficiary for quick access later">
+                <i class="bi bi-star"></i> Save
+              </button>
+            </div>
+            <!-- Inline save-beneficiary mini-form (hidden by default) -->
+            <div id="saveBenForm" class="mt-2 d-none">
+              <div class="d-flex gap-2 align-items-center">
+                <input type="hidden" id="benUpiInput">
+                <input type="text" id="benNickname" class="form-control form-control-sm"
+                       placeholder="Nickname (optional)" maxlength="40" style="max-width:180px;">
+                <button type="button" class="btn btn-sm btn-warning" onclick="saveBeneficiary()">
+                  <i class="bi bi-star-fill"></i> Save
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="hideSaveBenForm()">Cancel</button>
+              </div>
+              <div id="benMsg" class="small mt-1"></div>
+            </div>
+          </div>
+
+          <!-- Amount -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Amount (₹)</label>
+            <div class="input-group">
+              <span class="input-group-text fw-bold">₹</span>
+              <input type="text" inputmode="numeric" autocomplete="off" name="amount" id="amountField"
+                     class="form-control form-control-lg" placeholder="0" required>
+            </div>
+          </div>
+
+          <!-- Note -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Message <span class="text-muted fw-normal">(optional)</span></label>
+            <input type="text" name="note" class="form-control"
+                   placeholder="Rent, Food, Birthday gift…" maxlength="140">
+          </div>
+
+          <!-- PIN with eye -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Transaction PIN</label>
+            <div class="input-group">
+              <input type="password" name="pin" id="txnPin"
+                     class="form-control"
+                     inputmode="numeric" maxlength="4"
+                     placeholder="• • • •" required autocomplete="off">
+              <button type="button" class="btn btn-outline-secondary eye-toggle"
+                      data-target="txnPin" tabindex="-1">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="form-text">3 wrong attempts locks transfers for 5 minutes.</div>
+          </div>
+
+          <button type="submit" class="btn vb-btn-primary w-100 py-2" id="sendBtn" {% with ua=request.user.accounts.first %}{% if ua and not ua.is_approved %}disabled title="Account under review"{% endif %}{% endwith %}>
+            <i class="bi bi-send-fill"></i> Send Money
+          </button>
+        </form>
+
+        <!-- QUICK TIP -->
+        <div class="alert vb-alert-info small mt-3 mb-0">
+          <i class="bi bi-lightbulb"></i>
+          <strong>Tip:</strong> Click a saved beneficiary or recent contact from the tabs above to auto-fill the recipient.
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SEARCH_URL    = "{% url 'upi:search_users' %}";
+const ALL_USERS_URL = "{% url 'upi:get_all_users' %}";
+
+// ── Recipient tab switching ──────────────────────────────────────────────
+document.querySelectorAll('.vb-recipient-tab').forEach(tab => {
+  tab.addEventListener('click', function () {
+    document.querySelectorAll('.vb-recipient-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.vb-recipient-panel').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById(this.dataset.panel).classList.add('active');
+  });
+});
+
+document.getElementById('amountField').addEventListener('input', function () {
+  this.value = this.value.replace(/[^\d]/g, '');
+});
+
+document.querySelectorAll('.eye-toggle').forEach(btn => {
+  btn.addEventListener('click', function () {
+    const field = document.getElementById(this.dataset.target);
+    const icon  = this.querySelector('i');
+    const isHidden = field.type === 'password';
+    field.type = isHidden ? 'text' : 'password';
+    icon.classList.toggle('bi-eye',       !isHidden);
+    icon.classList.toggle('bi-eye-slash',  isHidden);
+  });
+});
+
+document.getElementById('txnPin').addEventListener('input', function () {
+  this.value = this.value.replace(/\D/g, '').slice(0, 4);
+});
+
+let searchTimer;
+let suppressInputEvent = false;
+const searchInput   = document.getElementById('searchUser');
+const suggestionsEl = document.getElementById('suggestions');
+const receiverInput = document.getElementById('receiverUpi');
+const payeeCard     = document.getElementById('payeeCard');
+const payeeName     = document.getElementById('payeeName');
+const payeeInfo     = document.getElementById('payeeInfo');
+
+function renderSuggestions(data) {
+  if (!data.length) {
+    suggestionsEl.innerHTML = '<div class="list-group-item text-muted small px-3 py-2">No users found.</div>';
+    suggestionsEl.style.display = 'block';
+    return;
+  }
+  suggestionsEl.innerHTML = data.map(u => `
+    <button type="button"
+            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-3 py-2"
+            onmousedown="selectRecipient('${u.upi_id}', '${u.username}', '${u.account_type}')">
+      <div>
+        <div class="fw-semibold small">${u.username}</div>
+        <div class="text-muted" style="font-size:0.75rem;">${u.upi_id}</div>
+      </div>
+      <span class="badge bg-light text-muted align-self-center small">${u.account_type}</span>
+    </button>
+  `).join('');
+  suggestionsEl.style.display = 'block';
+}
+
+searchInput.addEventListener('focus', function () {
+  if (!receiverInput.value) {
+    const q = this.value.trim();
+    if (q.length === 0) {
+      fetch(ALL_USERS_URL)
+        .then(r => r.json())
+        .then(renderSuggestions)
+        .catch(() => { suggestionsEl.style.display = 'none'; });
+    }
+  }
+});
+
+searchInput.addEventListener('input', function () {
+  if (suppressInputEvent) return;
+
+  clearTimeout(searchTimer);
+  const q = this.value.trim();
+
+  if (q.includes('@spendsmartbank')) {
+    receiverInput.value = q;
+    payeeName.textContent = q;
+    payeeInfo.textContent = '';
+    payeeCard.classList.remove('d-none');
+    suggestionsEl.style.display = 'none';
+    return;
+  }
+
+  receiverInput.value = '';
+  payeeCard.classList.add('d-none');
+
+  if (q.length === 0) {
+    fetch(ALL_USERS_URL)
+      .then(r => r.json())
+      .then(renderSuggestions)
+      .catch(() => { suggestionsEl.style.display = 'none'; });
+    return;
+  }
+
+  if (q.length < 2) { suggestionsEl.style.display = 'none'; return; }
+
+  searchTimer = setTimeout(() => {
+    fetch(`${SEARCH_URL}?q=${encodeURIComponent(q)}`)
+      .then(r => r.json())
+      .then(renderSuggestions)
+      .catch(() => { suggestionsEl.style.display = 'none'; });
+  }, 250);
+});
+
+function selectRecipient(upiId, name, type) {
+  suppressInputEvent = true;
+  receiverInput.value = upiId;
+  searchInput.value   = name + '  (' + upiId + ')';
+  suppressInputEvent = false;
+  suggestionsEl.style.display = 'none';
+  payeeName.textContent = name + ' ';
+  payeeInfo.textContent = '· ' + type;
+  payeeCard.classList.remove('d-none');
+  const benUpiInput = document.getElementById('benUpiInput');
+  if (benUpiInput) benUpiInput.value = upiId;
+
+  // Jump back to the Search tab so the payee card / amount / PIN fields are visible
+  document.querySelectorAll('.vb-recipient-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.vb-recipient-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('.vb-recipient-tab[data-panel="panelSearch"]').classList.add('active');
+  document.getElementById('panelSearch').classList.add('active');
+}
+
+const CSRF_TOKEN = '{{ csrf_token }}';
+const ADD_BEN_URL = "{% url 'upi:add_beneficiary' %}";
+
+function showSaveBenForm() {
+  document.getElementById('saveBenForm').classList.remove('d-none');
+  document.getElementById('saveAsBenBtn').classList.add('d-none');
+}
+function hideSaveBenForm() {
+  document.getElementById('saveBenForm').classList.add('d-none');
+  document.getElementById('saveAsBenBtn').classList.remove('d-none');
+  document.getElementById('benMsg').textContent = '';
+}
+
+function saveBeneficiary() {
+  const upiId    = document.getElementById('benUpiInput').value;
+  const nickname = document.getElementById('benNickname').value;
+  const msgEl    = document.getElementById('benMsg');
+  if (!upiId) { msgEl.textContent = 'No recipient selected.'; return; }
+
+  const body = new URLSearchParams({ upi_id: upiId, nickname: nickname, csrfmiddlewaretoken: CSRF_TOKEN });
+  fetch(ADD_BEN_URL, { method: 'POST', body: body, headers: { 'X-CSRFToken': CSRF_TOKEN } })
+    .then(r => {
+      msgEl.style.color = 'green';
+      msgEl.textContent = 'Saved! Reload to see in your beneficiaries.';
+      document.getElementById('saveAsBenBtn').style.display = 'none';
+      document.getElementById('benNickname').disabled = true;
+      document.querySelector('#saveBenForm button.btn-warning').disabled = true;
+    })
+    .catch(() => {
+      msgEl.style.color = 'red';
+      msgEl.textContent = 'Could not save. Please try again.';
+    });
+}
+
+document.querySelectorAll('.beneficiary-btn').forEach(btn => {
+  btn.addEventListener('click', function () {
+    selectRecipient(this.dataset.upi, this.dataset.name, 'Beneficiary');
+  });
+});
+
+document.querySelectorAll('.recent-contact-btn').forEach(btn => {
+  btn.addEventListener('click', function () {
+    selectRecipient(this.dataset.upi, this.dataset.name, 'Recent');
+  });
+});
+
+document.addEventListener('click', function (e) {
+  if (!suggestionsEl.contains(e.target) && e.target !== searchInput) {
+    suggestionsEl.style.display = 'none';
+  }
+});
+
+{% if prefill_receiver %}
+selectRecipient('{{ prefill_receiver }}', '{{ prefill_receiver }}', '');
+{% endif %}
+
+const theForm = document.querySelector('form[method="post"]');
+theForm.addEventListener('submit', function (e) {
+  if (!receiverInput.value.trim()) {
+    e.preventDefault();
+
+    const firstBtn = suggestionsEl.querySelector('button');
+    if (firstBtn) {
+      firstBtn.click();
+      setTimeout(() => theForm.submit(), 120);
+      return;
+    }
+
+    const q = searchInput.value.trim();
+    if (q.length >= 2) {
+      fetch(`${SEARCH_URL}?q=${encodeURIComponent(q)}`)
+        .then(r => r.json())
+        .then(data => {
+          if (data.length) {
+            selectRecipient(data[0].upi_id, data[0].username, data[0].account_type);
+            setTimeout(() => theForm.submit(), 120);
+          } else {
+            showReceiverError('No user found matching "' + q + '". Select from the dropdown.');
+          }
+        })
+        .catch(() => showReceiverError('Could not look up recipient. Please select from the dropdown.'));
+      return;
+    }
+
+    showReceiverError('Please search and click a name from the dropdown to select a recipient.');
+  }
+});
+
+function showReceiverError(msg) {
+  searchInput.style.border = '2px solid red';
+  searchInput.focus();
+  let err = document.getElementById('receiverError');
+  if (!err) {
+    err = document.createElement('div');
+    err.id = 'receiverError';
+    err.style.cssText = 'color:red;font-size:0.85rem;margin-top:4px;';
+    searchInput.parentElement.parentElement.appendChild(err);
+  }
+  err.textContent = msg;
+}
+
+searchInput.addEventListener('input', function () {
+  searchInput.style.border = '';
+  const err = document.getElementById('receiverError');
+  if (err) err.remove();
+});
+</script>
+{% endblock %}

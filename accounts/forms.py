@@ -1,3 +1,4 @@
+from .validators import weak_pin
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from .models import CustomUser
@@ -99,6 +100,8 @@ class SetPinForm(forms.Form):
             raise forms.ValidationError("PIN must be numeric.")
         if pin and confirm and pin != confirm:
             raise forms.ValidationError("PINs do not match.")
+        if pin and weak_pin(pin):
+            raise forms.ValidationError("This PIN is easy to guess. Avoid repeats (1111) or sequences (1234).")
         return cleaned
 
 

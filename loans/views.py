@@ -1,3 +1,4 @@
+from banksuite.nav import back
 from decimal import Decimal
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
@@ -109,6 +110,7 @@ def _build_repayment_context(loan):
             row['paid'] = None
 
     return {
+        'emi_due':           loan.next_emi_amount() if repayment_started else None,
         'schedule':          schedule,
         'total_interest':    round(total_interest, 2),
         'total_payable':     total_payable,
@@ -167,6 +169,10 @@ def admin_loan_detail_view(request, application_id):
 @user_passes_test(lambda u: u.is_staff or getattr(u, "is_admin", False))
 def disburse_view(request, application_id):
     loan = get_object_or_404(LoanApplication, application_id=application_id)
+    if request.method != 'POST':
+        # Money moves only on POST (the dashboard button is a POST form with CSRF)
+        messages.error(request, "Use the Disburse button to release a loan.")
+        return back(request)
     if loan.status == 'APPROVED':
         credited = loan.disburse()
         if credited:
@@ -182,7 +188,7 @@ def disburse_view(request, application_id):
             )
     else:
         messages.error(request, "Loan cannot be disbursed unless approved.")
-    return redirect('admin_dashboard:dashboard')
+    return back(request)
 
 
 # -----------------------------
@@ -298,7 +304,7 @@ def approve_loan_view(request, application_id):
                            'application_id': application_id,
                            'new_status': 'REJECTED'})
 
-    return redirect('admin_dashboard:dashboard')
+    return back(request)
 
 
 # -----------------------------
@@ -306,35 +312,79 @@ def approve_loan_view(request, application_id):
 # -----------------------------
 @login_required
 def repay_view(request, application_id):
+    from django.db import transaction as db_transaction
+    from upi.models import BankAccount, Transaction
+
     loan = get_object_or_404(LoanApplication, application_id=application_id, user=request.user)
-    if request.method == 'POST':
-        amount_raw = request.POST.get('amount', '0')
-        pin = request.POST.get('pin', '').strip()
+    back = redirect('loans:loan_detail', application_id=application_id)
+    if request.method != 'POST':
+        return back
 
+    pin = request.POST.get('pin', '').strip()
+    user = request.user
+
+    if loan.status != 'DISBURSED':
+        messages.error(request, "Loan is not active for repayment.")
+        return back
+    if user.is_pin_locked():
+        secs = user.pin_lock_remaining_seconds()
+        messages.error(request, f"Too many incorrect PIN attempts. Try again in {secs // 60}m {secs % 60}s.")
+        return back
+    if not user.pin_hash:
+        messages.error(request, "You haven't set a transaction PIN yet. Set one first.")
+        return redirect('accounts:set_pin')
+    if not user.check_transaction_pin(pin):
+        user.register_failed_pin()
+        messages.error(request, "Incorrect transaction PIN.")
+        return back
+
+    # The server decides the amount: one EMI, capped at what is still owed.
+    # (The browser's amount field is display-only and is never trusted.)
+    amount = loan.next_emi_amount()
+    typed = request.POST.get('confirm_amount', '').strip()
+    if typed:
         try:
-            amount = Decimal(amount_raw)
-        except Exception:
-            messages.error(request, "Enter a valid repayment amount.")
-            return redirect('loans:loan_detail', application_id=application_id)
+            matches = Decimal(typed) == amount
+        except ArithmeticError:
+            matches = False
+        if not matches:
+            messages.error(request, f"Enter the exact EMI amount: \u20b9{amount}.")
+            return back
+    if amount <= 0:
+        messages.error(request, "Nothing left to repay on this loan.")
+        return back
 
-        if loan.status != 'DISBURSED':
-            messages.error(request, "Loan is not active for repayment.")
-        elif amount <= 0:
-            messages.error(request, "Repayment amount must be positive.")
-        elif request.user.is_pin_locked():
-            messages.error(request, "Too many incorrect PIN attempts. Please try again in a few minutes.")
-        elif not request.user.pin_hash:
-            messages.error(request, "You haven't set a transaction PIN yet. Set one from your profile first.")
-        elif not request.user.check_transaction_pin(pin):
-            request.user.register_failed_pin()
-            messages.error(request, "Incorrect transaction PIN.")
-        else:
-            request.user.reset_pin_attempts()
-            loan.make_repayment(amount)
-            if loan.status == 'CLOSED':
-                messages.success(request, f"Loan {loan.application_id} fully repaid and closed.")
-            else:
-                messages.success(request, f"Repayment of ₹{amount} recorded for Loan {loan.application_id}.")
-        return redirect('loans:loan_detail', application_id=application_id)
+    with db_transaction.atomic():
+        account = (BankAccount.objects.select_for_update()
+                   .filter(user=user, is_active=True, is_approved=True)
+                   .order_by('-balance').first())
+        if not account:
+            messages.error(request, "You have no active, approved bank account to pay from.")
+            return back
+        if account.balance < amount:
+            messages.error(
+                request,
+                f"Insufficient balance. Your account has \u20b9{account.balance:,.2f}; "
+                f"this EMI is \u20b9{amount:,.2f}."
+            )
+            return back
+        account.balance -= amount
+        account.save(update_fields=['balance'])
+        Transaction.objects.create(
+            sender_account=account,
+            receiver_account=None,
+            amount=amount,
+            transaction_type='SEND',
+            status='SUCCESS',
+            note=f'Loan EMI \u2014 {loan.application_id}',
+            category='BILLS',
+            sender_balance_after=account.balance,
+        )
+        loan.make_repayment(amount)
 
-    return render(request, 'loans/repay.html', {'loan': loan})
+    user.reset_pin_attempts()
+    if loan.status == 'CLOSED':
+        messages.success(request, f"Loan {loan.application_id} fully repaid and closed.")
+    else:
+        messages.success(request, f"EMI of \u20b9{amount:,.2f} paid for Loan {loan.application_id}.")
+    return back

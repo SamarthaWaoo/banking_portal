@@ -1,0 +1,1527 @@
+[
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$SaveQWf4ZCb0put7e85zG6$QUabqIHP/2Er/3GjuJPF9A1bru37GmjqXk3xMf735HI=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "nilesh",
+    "first_name": "Nilesh",
+    "last_name": "Bhat",
+    "email": "nilesh@gamil.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-12T18:13:07.313Z",
+    "pan_number": "ADMINNILES",
+    "aadhaar_number": "000000000000",
+    "phone_number": "7854219842",
+    "date_of_birth": null,
+    "pin_hash": null,
+    "customer_id": "VB60968602",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-12T18:13:07.837Z",
+    "avatar": "https://api.dicebear.com/6.x/micah/svg?seed=nilesh",
+    "is_admin": true,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$zIhHo0HbpJ9E8ifQvAMY1D$TWMczIKG2h6qYfM5oDARuW1+5VgDE2NieN4Ay78qeIU=",
+    "last_login": "2026-08-13T07:19:40.394Z",
+    "is_superuser": false,
+    "username": "tushar",
+    "first_name": "Tushar",
+    "last_name": "Hajare",
+    "email": "tushar@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-13T06:27:40.534Z",
+    "pan_number": "KIYTF2345G",
+    "aadhaar_number": "784565151213",
+    "phone_number": "7845412100",
+    "date_of_birth": "1996-09-18",
+    "pin_hash": "pbkdf2_sha256$1000000$GoOCj8NcCy4D4zIM7FRLX2$Fn27VcYmJaLAL6Egq1iQ2yM7e+Z/O7yF9WI2s0C9v7Q=",
+    "customer_id": "VB68026034",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-13T06:27:41.103Z",
+    "avatar": "https://api.dicebear.com/6.x/bottts/svg?seed=tushar",
+    "is_admin": false,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$jJjQQtiBylyDfCU8jRJtLv$Lvj5rB9+EGYkgvlDD8pEM/EyhLeypy0BphXC2gpCNXQ=",
+    "last_login": "2026-08-13T07:13:40.423Z",
+    "is_superuser": true,
+    "username": "sohil",
+    "first_name": "Sohil",
+    "last_name": "Shah",
+    "email": "sohil@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-13T07:13:31.045Z",
+    "pan_number": "ADMSOHIL00",
+    "aadhaar_number": "934794099411",
+    "phone_number": "8451132546",
+    "date_of_birth": null,
+    "pin_hash": null,
+    "customer_id": "VB56547051",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-13T07:13:31.359Z",
+    "avatar": "https://api.dicebear.com/6.x/avataaars/svg?seed=sohil",
+    "is_admin": true,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$Tl3kZXX4RrM5jfklNqsCeo$DCXX0q++WhSzc/F08bTxQUQML9kdLsnxWTy/Dn+o5EY=",
+    "last_login": "2026-08-27T16:48:52.512Z",
+    "is_superuser": false,
+    "username": "shreya",
+    "first_name": "Shreya",
+    "last_name": "Kavale",
+    "email": "shreya@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-13T07:16:23.693Z",
+    "pan_number": "KJHGD5678W",
+    "aadhaar_number": "784532111004",
+    "phone_number": "7451518461",
+    "date_of_birth": "2003-06-16",
+    "pin_hash": "pbkdf2_sha256$1000000$Zaz2N7vepiRF8Fyjr8GAuh$bTjk24dftXwLUGUxUgToVmBGAw09R2BsnrADo9NIDz8=",
+    "customer_id": "VB70327120",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-13T07:16:24.017Z",
+    "avatar": "https://api.dicebear.com/6.x/avataaars/svg?seed=shreya",
+    "is_admin": false,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$GcCszPwguXFKsj9YHdwxFf$Y0GJbSM3GZv1rQXHpqRE3AtC3vXc94awIvOejj1ssgE=",
+    "last_login": "2026-08-27T16:57:45.368Z",
+    "is_superuser": true,
+    "username": "dhruv",
+    "first_name": "Dhruv",
+    "last_name": "Raut",
+    "email": "dhruv@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-13T07:21:42.546Z",
+    "pan_number": "ADMDHRUV00",
+    "aadhaar_number": "138390448839",
+    "phone_number": "7995632102",
+    "date_of_birth": null,
+    "pin_hash": null,
+    "customer_id": "VB29216797",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-13T07:21:42.873Z",
+    "avatar": "https://api.dicebear.com/6.x/micah/svg?seed=dhruv",
+    "is_admin": true,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$odClqFP4lSecyljUFOCAi5$VeyleWl4AXyG4rqBJ7ZfKDi03XJqB/Y7QbjOm+1mZj4=",
+    "last_login": "2026-08-13T08:10:33.936Z",
+    "is_superuser": false,
+    "username": "niraja",
+    "first_name": "Niraja",
+    "last_name": "Patale",
+    "email": "niraja@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-13T08:10:33.553Z",
+    "pan_number": "AHDJS2395E",
+    "aadhaar_number": "456151518489",
+    "phone_number": "7845112331",
+    "date_of_birth": "1997-03-18",
+    "pin_hash": "pbkdf2_sha256$1000000$cx1bBTdC9CD6zT7msbpzh4$3b9YpSEjSeurm2RjSA675/tYs6qsleuBmNbnAzrOsHM=",
+    "customer_id": "VB06669296",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-13T08:10:33.908Z",
+    "avatar": "https://api.dicebear.com/6.x/identicon/svg?seed=niraja",
+    "is_admin": false,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$QoPPeExHq2ENYiesr3nDXu$jWxYuxJvdMbmsUEJItnTs38V8bitbHfnjwdxReztEuA=",
+    "last_login": "2026-08-13T19:48:24.908Z",
+    "is_superuser": false,
+    "username": "siya",
+    "first_name": "Siya",
+    "last_name": "Kapadia",
+    "email": "siya@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-13T19:48:24.514Z",
+    "pan_number": "JHFDS4579J",
+    "aadhaar_number": "845312156484",
+    "phone_number": "8486512348",
+    "date_of_birth": "1989-08-08",
+    "pin_hash": "pbkdf2_sha256$1000000$4ulhXZwl6BObyyncHaqDht$z8vm9QX4mees8Lc7X/jneqoVNUgdRLdFvunA3BQleYY=",
+    "customer_id": "VB93258897",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-13T19:48:24.885Z",
+    "avatar": "https://api.dicebear.com/6.x/avataaars/svg?seed=siya",
+    "is_admin": false,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$ZLfpXqXeVPXuTjKlT40rti$XT+z73fVsikLYv/laqqXpqrHQKWf3qZ8zXzVakKLM+E=",
+    "last_login": "2026-08-18T10:53:24.937Z",
+    "is_superuser": false,
+    "username": "trisha",
+    "first_name": "trisha",
+    "last_name": "goyal",
+    "email": "trisha@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-18T10:53:24.405Z",
+    "pan_number": "FGHDH3847Y",
+    "aadhaar_number": "102397727310",
+    "phone_number": "7784513151",
+    "date_of_birth": "2007-05-31",
+    "pin_hash": "pbkdf2_sha256$1000000$WCr3xpeDpP4BOH9FVUQYa2$XOVw089ERKE+3aVkono3B/EDzxfk6MsCsPIUiIVe5VU=",
+    "customer_id": "VB38031117",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-18T10:53:24.895Z",
+    "avatar": "https://api.dicebear.com/6.x/micah/svg?seed=trisha",
+    "is_admin": false,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$VTqj5rNcDphzayxx0vZrBz$6QQ1RZj5vrQI+3eOS/LBgn5K8l0YYUxXK/MavWQQ118=",
+    "last_login": "2026-08-18T17:40:47.411Z",
+    "is_superuser": false,
+    "username": "sahil",
+    "first_name": "sahil",
+    "last_name": "bobade",
+    "email": "sahil@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-18T17:40:46.898Z",
+    "pan_number": "ADNCJ9868U",
+    "aadhaar_number": "784653109618",
+    "phone_number": "7451200003",
+    "date_of_birth": "1959-07-18",
+    "pin_hash": "pbkdf2_sha256$1000000$LtYnkk41briD3ymGWYcBmE$67ldSE0cCxkk+Xtl38PFTSxzCfQHlggMmzfJuShScJQ=",
+    "customer_id": "VB82722883",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-18T17:40:47.387Z",
+    "avatar": "https://api.dicebear.com/6.x/bottts/svg?seed=sahil",
+    "is_admin": false,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$raStSAugnqNqPqzObtVCEe$pRG9I++ROUn/UFKL037JzR4vKxjOYGB/bso5yiPy+54=",
+    "last_login": "2026-08-25T11:25:56.033Z",
+    "is_superuser": false,
+    "username": "demouser8703",
+    "first_name": "Demo",
+    "last_name": "User",
+    "email": "demo8703@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-25T09:25:12.732Z",
+    "pan_number": "TESTP8703Z",
+    "aadhaar_number": "908703000000",
+    "phone_number": "9888888703",
+    "date_of_birth": "1995-06-15",
+    "pin_hash": "pbkdf2_sha256$1000000$XQZIIg6tmcCvY2FTj5ppp7$vDAUNnqNwter+CXX+1UceAy2FKBbkoyhRuwlPRMo4HM=",
+    "customer_id": "VB52474600",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-25T09:25:13.263Z",
+    "avatar": "https://api.dicebear.com/6.x/micah/svg?seed=demouser8703",
+    "is_admin": false,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$xAXJtFVoI0eXsB7IMUPELM$qobkuLG2y1+xIj3VgxzBJ+yCdFgcCHiwkISjfpqVVww=",
+    "last_login": "2026-08-25T11:08:04.331Z",
+    "is_superuser": false,
+    "username": "demouser2623",
+    "first_name": "Demo",
+    "last_name": "User",
+    "email": "demo2623@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-25T11:08:03.765Z",
+    "pan_number": "TESTP2623Z",
+    "aadhaar_number": "902623000000",
+    "phone_number": "9888882623",
+    "date_of_birth": "1995-06-15",
+    "pin_hash": "pbkdf2_sha256$1000000$HI00vZYfSv9OtO8mB9q4Vi$MsQRsqoLlv95ag/JhkbQnVpeVWDC2iR2fRgbv1ppMew=",
+    "customer_id": "VB83505689",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-25T11:08:04.299Z",
+    "avatar": "https://api.dicebear.com/6.x/bottts/svg?seed=demouser2623",
+    "is_admin": false,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.customuser",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$PZiQ1vYTs0vwEhkBUbSHnJ$33A9QAu/djNfIRVWxxF4RmAW+HFmUZDpQl7BVCg82PU=",
+    "last_login": "2026-08-27T17:01:47.423Z",
+    "is_superuser": false,
+    "username": "demouser2488",
+    "first_name": "Demo",
+    "last_name": "User",
+    "email": "demo2488@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-27T17:01:46.920Z",
+    "pan_number": "TESTP2488Z",
+    "aadhaar_number": "902488000000",
+    "phone_number": "9888882488",
+    "date_of_birth": "1995-06-15",
+    "pin_hash": "pbkdf2_sha256$1000000$Bzj6eRiAV4Ru9ENe23elbR$NpA+vFW/UVba/czDFZuQbShD72zYAWzoYdm4dWSeH58=",
+    "customer_id": "VB06405251",
+    "is_kyc_verified": true,
+    "created_at": "2026-08-27T17:01:47.395Z",
+    "avatar": "https://api.dicebear.com/6.x/identicon/svg?seed=demouser2488",
+    "is_admin": false,
+    "failed_pin_attempts": 0,
+    "pin_locked_until": null,
+    "failed_login_attempts": 0,
+    "login_locked_until": null,
+    "security_question": null,
+    "security_answer_hash": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "upi.bankaccount",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "tushar"
+    ],
+    "account_number": "42944428328459",
+    "ifsc_code": "VRTX0001234",
+    "account_type": "SAVINGS",
+    "upi_id": "tushar346@spendsmartbank",
+    "balance": "0.00",
+    "blocked_balance": "0.00",
+    "daily_transfer_limit": "100000.00",
+    "is_active": true,
+    "is_rejected": false,
+    "is_approved": true,
+    "requested_balance": "0.00",
+    "created_at": "2026-08-13T06:27:41.120Z"
+  }
+},
+{
+  "model": "upi.bankaccount",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "shreya"
+    ],
+    "account_number": "80244673241063",
+    "ifsc_code": "VRTX0001234",
+    "account_type": "SAVINGS",
+    "upi_id": "shreya491@spendsmartbank",
+    "balance": "25200.00",
+    "blocked_balance": "0.00",
+    "daily_transfer_limit": "100000.00",
+    "is_active": true,
+    "is_rejected": false,
+    "is_approved": true,
+    "requested_balance": "0.00",
+    "created_at": "2026-08-13T07:16:24.025Z"
+  }
+},
+{
+  "model": "upi.bankaccount",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "niraja"
+    ],
+    "account_number": "81442373043415",
+    "ifsc_code": "VRTX0001234",
+    "account_type": "SAVINGS",
+    "upi_id": "niraja663@spendsmartbank",
+    "balance": "500.00",
+    "blocked_balance": "0.00",
+    "daily_transfer_limit": "100000.00",
+    "is_active": true,
+    "is_rejected": false,
+    "is_approved": true,
+    "requested_balance": "0.00",
+    "created_at": "2026-08-13T08:10:33.916Z"
+  }
+},
+{
+  "model": "upi.bankaccount",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "siya"
+    ],
+    "account_number": "52211529649212",
+    "ifsc_code": "VRTX0001234",
+    "account_type": "SAVINGS",
+    "upi_id": "siya509@spendsmartbank",
+    "balance": "300.00",
+    "blocked_balance": "0.00",
+    "daily_transfer_limit": "100000.00",
+    "is_active": true,
+    "is_rejected": false,
+    "is_approved": true,
+    "requested_balance": "0.00",
+    "created_at": "2026-08-13T19:48:24.893Z"
+  }
+},
+{
+  "model": "upi.bankaccount",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "trisha"
+    ],
+    "account_number": "22041289329980",
+    "ifsc_code": "VRTX0001234",
+    "account_type": "SAVINGS",
+    "upi_id": "trisha433@spendsmartbank",
+    "balance": "1000.00",
+    "blocked_balance": "0.00",
+    "daily_transfer_limit": "100000.00",
+    "is_active": true,
+    "is_rejected": false,
+    "is_approved": true,
+    "requested_balance": "1000.00",
+    "created_at": "2026-08-18T10:53:24.905Z"
+  }
+},
+{
+  "model": "upi.bankaccount",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "sahil"
+    ],
+    "account_number": "30464118184348",
+    "ifsc_code": "VRTX0001234",
+    "account_type": "SAVINGS",
+    "upi_id": "sahil641@spendsmartbank",
+    "balance": "10000.00",
+    "blocked_balance": "0.00",
+    "daily_transfer_limit": "100000.00",
+    "is_active": true,
+    "is_rejected": false,
+    "is_approved": true,
+    "requested_balance": "10000.00",
+    "created_at": "2026-08-18T17:40:47.396Z"
+  }
+},
+{
+  "model": "upi.bankaccount",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "demouser8703"
+    ],
+    "account_number": "94597314649959",
+    "ifsc_code": "VRTX0001234",
+    "account_type": "SAVINGS",
+    "upi_id": "demouser8703770@spendsmartbank",
+    "balance": "10000.00",
+    "blocked_balance": "0.00",
+    "daily_transfer_limit": "100000.00",
+    "is_active": true,
+    "is_rejected": false,
+    "is_approved": true,
+    "requested_balance": "10000.00",
+    "created_at": "2026-08-25T09:25:13.270Z"
+  }
+},
+{
+  "model": "upi.bankaccount",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "demouser2623"
+    ],
+    "account_number": "82852128647168",
+    "ifsc_code": "VRTX0001234",
+    "account_type": "SAVINGS",
+    "upi_id": "demouser2623106@spendsmartbank",
+    "balance": "10000.00",
+    "blocked_balance": "0.00",
+    "daily_transfer_limit": "100000.00",
+    "is_active": true,
+    "is_rejected": false,
+    "is_approved": true,
+    "requested_balance": "10000.00",
+    "created_at": "2026-08-25T11:08:04.309Z"
+  }
+},
+{
+  "model": "upi.bankaccount",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "demouser2488"
+    ],
+    "account_number": "75963773499725",
+    "ifsc_code": "VRTX0001234",
+    "account_type": "SAVINGS",
+    "upi_id": "demouser2488937@spendsmartbank",
+    "balance": "0.00",
+    "blocked_balance": "0.00",
+    "daily_transfer_limit": "100000.00",
+    "is_active": true,
+    "is_rejected": false,
+    "is_approved": false,
+    "requested_balance": "10000.00",
+    "created_at": "2026-08-27T17:01:47.407Z"
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 1,
+  "fields": {
+    "reference_id": "TXN47E1CDDD145D",
+    "sender_account": 1,
+    "receiver_account": null,
+    "amount": "50.00",
+    "transaction_type": "SEND",
+    "status": "FAILED",
+    "note": "food",
+    "category": "OTHER",
+    "failure_reason": "Receiver UPI ID not found. Please check and try again.",
+    "sender_balance_after": null,
+    "receiver_balance_after": null,
+    "timestamp": "2026-08-13T06:54:35.592Z",
+    "is_flagged": false,
+    "resolved": true,
+    "resolution_note": "please retry"
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 2,
+  "fields": {
+    "reference_id": "TXN99F96797E326",
+    "sender_account": 2,
+    "receiver_account": 1,
+    "amount": "500.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "travel",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "3831.00",
+    "receiver_balance_after": "6637.00",
+    "timestamp": "2026-08-13T07:16:57.916Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 3,
+  "fields": {
+    "reference_id": "TXN70465360313A",
+    "sender_account": 2,
+    "receiver_account": 1,
+    "amount": "31.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "food",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "3800.00",
+    "receiver_balance_after": "6668.00",
+    "timestamp": "2026-08-13T07:19:06.591Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 4,
+  "fields": {
+    "reference_id": "TXNF436025B8E5F",
+    "sender_account": 2,
+    "receiver_account": null,
+    "amount": "0.01",
+    "transaction_type": "SEND",
+    "status": "FAILED",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "Amount must be greater than zero.",
+    "sender_balance_after": null,
+    "receiver_balance_after": null,
+    "timestamp": "2026-08-13T07:30:51.994Z",
+    "is_flagged": false,
+    "resolved": true,
+    "resolution_note": "Resolved by admin."
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 5,
+  "fields": {
+    "reference_id": "TXNC651A68646B6",
+    "sender_account": 2,
+    "receiver_account": null,
+    "amount": "0.01",
+    "transaction_type": "SEND",
+    "status": "FAILED",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "Amount must be greater than zero.",
+    "sender_balance_after": null,
+    "receiver_balance_after": null,
+    "timestamp": "2026-08-13T07:32:01.844Z",
+    "is_flagged": false,
+    "resolved": true,
+    "resolution_note": "Resolved by admin."
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 6,
+  "fields": {
+    "reference_id": "TXN83A3BF342D25",
+    "sender_account": 2,
+    "receiver_account": null,
+    "amount": "0.01",
+    "transaction_type": "SEND",
+    "status": "FAILED",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "Amount must be greater than zero.",
+    "sender_balance_after": null,
+    "receiver_balance_after": null,
+    "timestamp": "2026-08-13T07:32:26.597Z",
+    "is_flagged": false,
+    "resolved": true,
+    "resolution_note": "Resolved by admin."
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 7,
+  "fields": {
+    "reference_id": "TXN963320B43258",
+    "sender_account": 2,
+    "receiver_account": 1,
+    "amount": "50.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "lassi",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "3750.00",
+    "receiver_balance_after": "6718.00",
+    "timestamp": "2026-08-13T08:00:14.171Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 8,
+  "fields": {
+    "reference_id": "TXNBA95D76FEFCE",
+    "sender_account": 3,
+    "receiver_account": 2,
+    "amount": "10.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "food",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "2400.00",
+    "receiver_balance_after": "3760.00",
+    "timestamp": "2026-08-13T08:11:08.032Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 9,
+  "fields": {
+    "reference_id": "TXN7B4D6BDE4BC8",
+    "sender_account": 3,
+    "receiver_account": null,
+    "amount": "600.00",
+    "transaction_type": "SEND",
+    "status": "FAILED",
+    "note": "rent",
+    "category": "OTHER",
+    "failure_reason": "Incorrect transaction PIN. 2 attempt(s) remaining.",
+    "sender_balance_after": null,
+    "receiver_balance_after": null,
+    "timestamp": "2026-08-13T13:00:36.511Z",
+    "is_flagged": false,
+    "resolved": true,
+    "resolution_note": "Resolved by admin."
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 10,
+  "fields": {
+    "reference_id": "TXND817B01498FA",
+    "sender_account": 3,
+    "receiver_account": null,
+    "amount": "1000.00",
+    "transaction_type": "SEND",
+    "status": "FAILED",
+    "note": "rent",
+    "category": "OTHER",
+    "failure_reason": "Receiver UPI ID not found. Please check and try again.",
+    "sender_balance_after": null,
+    "receiver_balance_after": null,
+    "timestamp": "2026-08-13T13:00:54.299Z",
+    "is_flagged": false,
+    "resolved": true,
+    "resolution_note": "Resolved by admin."
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 11,
+  "fields": {
+    "reference_id": "TXN5DB76FD141CD",
+    "sender_account": 3,
+    "receiver_account": 1,
+    "amount": "600.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "1800.00",
+    "receiver_balance_after": "7318.00",
+    "timestamp": "2026-08-13T13:01:25.590Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 12,
+  "fields": {
+    "reference_id": "TXN9F02890E23BB",
+    "sender_account": 2,
+    "receiver_account": null,
+    "amount": "90.00",
+    "transaction_type": "SEND",
+    "status": "FAILED",
+    "note": "Auto",
+    "category": "OTHER",
+    "failure_reason": "Incorrect transaction PIN. 2 attempt(s) remaining.",
+    "sender_balance_after": null,
+    "receiver_balance_after": null,
+    "timestamp": "2026-08-13T19:31:43.891Z",
+    "is_flagged": false,
+    "resolved": true,
+    "resolution_note": "Resolved by admin."
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 13,
+  "fields": {
+    "reference_id": "TXN1AEA04925F3B",
+    "sender_account": 2,
+    "receiver_account": null,
+    "amount": "56.00",
+    "transaction_type": "SEND",
+    "status": "FAILED",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "Incorrect transaction PIN. 1 attempt(s) remaining.",
+    "sender_balance_after": null,
+    "receiver_balance_after": null,
+    "timestamp": "2026-08-13T19:31:54.499Z",
+    "is_flagged": false,
+    "resolved": true,
+    "resolution_note": "Receiver: unknown"
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 14,
+  "fields": {
+    "reference_id": "TXN502E3F63AD67",
+    "sender_account": 2,
+    "receiver_account": 3,
+    "amount": "23.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "3737.00",
+    "receiver_balance_after": "1823.00",
+    "timestamp": "2026-08-13T19:32:12.606Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 15,
+  "fields": {
+    "reference_id": "TXNE42106244B1C",
+    "sender_account": 2,
+    "receiver_account": null,
+    "amount": "50.00",
+    "transaction_type": "SEND",
+    "status": "FAILED",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "Receiver UPI ID not found. Please check and try again.",
+    "sender_balance_after": null,
+    "receiver_balance_after": null,
+    "timestamp": "2026-08-13T19:43:17.757Z",
+    "is_flagged": false,
+    "resolved": true,
+    "resolution_note": "Resolved by admin."
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 16,
+  "fields": {
+    "reference_id": "TXNEEC74EA410BB",
+    "sender_account": 2,
+    "receiver_account": 1,
+    "amount": "50.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "3687.00",
+    "receiver_balance_after": "7368.00",
+    "timestamp": "2026-08-13T19:43:32.934Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 17,
+  "fields": {
+    "reference_id": "TXN5E51D163F363",
+    "sender_account": 2,
+    "receiver_account": 3,
+    "amount": "100.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "3587.00",
+    "receiver_balance_after": "1923.00",
+    "timestamp": "2026-08-13T19:56:52.617Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 18,
+  "fields": {
+    "reference_id": "TXNE0FE1DF62170",
+    "sender_account": 2,
+    "receiver_account": 3,
+    "amount": "50.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "3537.00",
+    "receiver_balance_after": "1973.00",
+    "timestamp": "2026-08-13T20:10:07.209Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 19,
+  "fields": {
+    "reference_id": "TXNE6046AD7AEC4",
+    "sender_account": 2,
+    "receiver_account": 4,
+    "amount": "500.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "3037.00",
+    "receiver_balance_after": "1585.00",
+    "timestamp": "2026-08-15T09:04:24.110Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 20,
+  "fields": {
+    "reference_id": "TXN8E9E115FCFC0",
+    "sender_account": 2,
+    "receiver_account": null,
+    "amount": "50.00",
+    "transaction_type": "SEND",
+    "status": "FAILED",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "Insufficient balance.",
+    "sender_balance_after": null,
+    "receiver_balance_after": null,
+    "timestamp": "2026-08-18T12:02:07.988Z",
+    "is_flagged": false,
+    "resolved": true,
+    "resolution_note": "Insufficient balance."
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 21,
+  "fields": {
+    "reference_id": "TXN70694FD37407",
+    "sender_account": 2,
+    "receiver_account": 3,
+    "amount": "500.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "medicine",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "500.00",
+    "receiver_balance_after": "500.00",
+    "timestamp": "2026-08-18T17:37:53.680Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.transaction",
+  "pk": 22,
+  "fields": {
+    "reference_id": "TXN39ACA2CC2E51",
+    "sender_account": 2,
+    "receiver_account": 4,
+    "amount": "300.00",
+    "transaction_type": "SEND",
+    "status": "SUCCESS",
+    "note": "",
+    "category": "OTHER",
+    "failure_reason": "",
+    "sender_balance_after": "5200.00",
+    "receiver_balance_after": "300.00",
+    "timestamp": "2026-08-19T20:25:31.165Z",
+    "is_flagged": false,
+    "resolved": false,
+    "resolution_note": ""
+  }
+},
+{
+  "model": "upi.recentcontact",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "shreya"
+    ],
+    "contact_account": 1,
+    "last_used": "2026-08-13T19:43:32.934Z"
+  }
+},
+{
+  "model": "upi.recentcontact",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "niraja"
+    ],
+    "contact_account": 2,
+    "last_used": "2026-08-13T08:11:08.033Z"
+  }
+},
+{
+  "model": "upi.recentcontact",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "niraja"
+    ],
+    "contact_account": 1,
+    "last_used": "2026-08-13T13:01:25.597Z"
+  }
+},
+{
+  "model": "upi.recentcontact",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "shreya"
+    ],
+    "contact_account": 3,
+    "last_used": "2026-08-18T17:37:53.680Z"
+  }
+},
+{
+  "model": "upi.recentcontact",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "shreya"
+    ],
+    "contact_account": 4,
+    "last_used": "2026-08-19T20:25:31.166Z"
+  }
+},
+{
+  "model": "upi.beneficiary",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "shreya"
+    ],
+    "account": 1,
+    "nickname": "Tushar Hajare",
+    "added_at": "2026-08-13T07:59:50.189Z"
+  }
+},
+{
+  "model": "upi.beneficiary",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "niraja"
+    ],
+    "account": 2,
+    "nickname": "Shreya Kavale",
+    "added_at": "2026-08-13T08:10:52.127Z"
+  }
+},
+{
+  "model": "upi.beneficiary",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "niraja"
+    ],
+    "account": 1,
+    "nickname": "Tushar Hajare",
+    "added_at": "2026-08-13T13:00:13.875Z"
+  }
+},
+{
+  "model": "upi.beneficiary",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "shreya"
+    ],
+    "account": 3,
+    "nickname": "Niraja Patale",
+    "added_at": "2026-08-13T19:31:27.126Z"
+  }
+},
+{
+  "model": "upi.beneficiary",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "shreya"
+    ],
+    "account": 4,
+    "nickname": "Siya Kapadia",
+    "added_at": "2026-08-15T09:04:17.122Z"
+  }
+},
+{
+  "model": "upi.beneficiary",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "trisha"
+    ],
+    "account": 1,
+    "nickname": "Tushar Hajare",
+    "added_at": "2026-08-18T10:54:20.537Z"
+  }
+},
+{
+  "model": "upi.beneficiary",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "demouser8703"
+    ],
+    "account": 3,
+    "nickname": "Niraja Patale",
+    "added_at": "2026-08-25T09:25:43.261Z"
+  }
+},
+{
+  "model": "upi.beneficiary",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "demouser8703"
+    ],
+    "account": 2,
+    "nickname": "Shreya Kavale",
+    "added_at": "2026-08-25T10:10:56.828Z"
+  }
+},
+{
+  "model": "upi.beneficiary",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "demouser2623"
+    ],
+    "account": 3,
+    "nickname": "Niraja Patale",
+    "added_at": "2026-08-25T11:08:35.672Z"
+  }
+},
+{
+  "model": "loans.loanapplication",
+  "pk": 1,
+  "fields": {
+    "application_id": "LN7BB4BBE02F",
+    "user": [
+      "shreya"
+    ],
+    "loan_type": "EDUCATION",
+    "monthly_salary": "25000.00",
+    "monthly_expenses": "15000.00",
+    "existing_emi": "0.00",
+    "credit_score": 700,
+    "loan_amount": "50000.00",
+    "tenure_months": 60,
+    "interest_rate": "10.00",
+    "dti_ratio": "64.25",
+    "emi_amount": "1062.35",
+    "status": "REJECTED",
+    "decision_reason": "Debt-to-income ratio 64.25% exceeds 45%",
+    "applied_at": "2026-08-13T07:34:01.880Z",
+    "decided_at": "2026-08-13T07:34:01.880Z",
+    "disbursed_at": null,
+    "closed_at": null,
+    "defaulted_at": null,
+    "outstanding_balance": "0.00",
+    "repayments_made": 0,
+    "last_reminder_days": null
+  }
+},
+{
+  "model": "loans.loanapplication",
+  "pk": 2,
+  "fields": {
+    "application_id": "LNC4341F2AD4",
+    "user": [
+      "shreya"
+    ],
+    "loan_type": "HOME",
+    "monthly_salary": "25000.00",
+    "monthly_expenses": "15000.00",
+    "existing_emi": "0.00",
+    "credit_score": 900,
+    "loan_amount": "80000.00",
+    "tenure_months": 36,
+    "interest_rate": "6.50",
+    "dti_ratio": "69.81",
+    "emi_amount": "2451.92",
+    "status": "DISBURSED",
+    "decision_reason": "Meets all eligibility criteria",
+    "applied_at": "2026-08-13T08:01:39.852Z",
+    "decided_at": "2026-08-13T08:01:39.851Z",
+    "disbursed_at": "2026-08-26T18:44:39.574Z",
+    "closed_at": null,
+    "defaulted_at": null,
+    "outstanding_balance": "80000.00",
+    "repayments_made": 0,
+    "last_reminder_days": null
+  }
+},
+{
+  "model": "loans.loanapplication",
+  "pk": 3,
+  "fields": {
+    "application_id": "LN91F215A8B9",
+    "user": [
+      "shreya"
+    ],
+    "loan_type": "PERSONAL",
+    "monthly_salary": "12000.00",
+    "monthly_expenses": "7000.00",
+    "existing_emi": "0.00",
+    "credit_score": 800,
+    "loan_amount": "55000.00",
+    "tenure_months": 60,
+    "interest_rate": "9.10",
+    "dti_ratio": "67.87",
+    "emi_amount": "1144.38",
+    "status": "APPROVED",
+    "decision_reason": "Approved by admin.",
+    "applied_at": "2026-08-13T19:33:10.148Z",
+    "decided_at": "2026-08-13T19:35:29.364Z",
+    "disbursed_at": null,
+    "closed_at": null,
+    "defaulted_at": null,
+    "outstanding_balance": "0.00",
+    "repayments_made": 0,
+    "last_reminder_days": null
+  }
+},
+{
+  "model": "loans.loanapplication",
+  "pk": 4,
+  "fields": {
+    "application_id": "LN251FCB485D",
+    "user": [
+      "shreya"
+    ],
+    "loan_type": "HOME",
+    "monthly_salary": "300000.00",
+    "monthly_expenses": "150000.00",
+    "existing_emi": "0.00",
+    "credit_score": 700,
+    "loan_amount": "1000000.00",
+    "tenure_months": 120,
+    "interest_rate": "8.50",
+    "dti_ratio": "54.13",
+    "emi_amount": "12398.57",
+    "status": "APPROVED",
+    "decision_reason": "Approved by admin.",
+    "applied_at": "2026-08-13T19:45:24.484Z",
+    "decided_at": "2026-08-13T19:46:32.728Z",
+    "disbursed_at": null,
+    "closed_at": null,
+    "defaulted_at": null,
+    "outstanding_balance": "0.00",
+    "repayments_made": 0,
+    "last_reminder_days": null
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 1,
+  "fields": {
+    "recipient": [
+      "sahil"
+    ],
+    "preset": "approved",
+    "title": "Account Approved ✅",
+    "body": "Your account has been approved and ₹10000.00 has been credited. You can now send money and use all features.",
+    "icon": "bi-check-circle",
+    "is_read": false,
+    "created_at": "2026-08-18T17:42:51.984Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 2,
+  "fields": {
+    "recipient": [
+      "tushar"
+    ],
+    "preset": "festival_offer",
+    "title": "🎊 Special Festival Offer!",
+    "body": "Celebrate the festive season with SpendSmart Bank! Get zero processing fees on personal loans up to ₹5 lakhs this month. Limited time offer — apply now!",
+    "icon": "bi-gift",
+    "is_read": false,
+    "created_at": "2026-08-25T11:22:27.995Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 3,
+  "fields": {
+    "recipient": [
+      "shreya"
+    ],
+    "preset": "festival_offer",
+    "title": "🎊 Special Festival Offer!",
+    "body": "Celebrate the festive season with SpendSmart Bank! Get zero processing fees on personal loans up to ₹5 lakhs this month. Limited time offer — apply now!",
+    "icon": "bi-gift",
+    "is_read": true,
+    "created_at": "2026-08-25T11:22:27.995Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 4,
+  "fields": {
+    "recipient": [
+      "niraja"
+    ],
+    "preset": "festival_offer",
+    "title": "🎊 Special Festival Offer!",
+    "body": "Celebrate the festive season with SpendSmart Bank! Get zero processing fees on personal loans up to ₹5 lakhs this month. Limited time offer — apply now!",
+    "icon": "bi-gift",
+    "is_read": false,
+    "created_at": "2026-08-25T11:22:27.995Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 5,
+  "fields": {
+    "recipient": [
+      "siya"
+    ],
+    "preset": "festival_offer",
+    "title": "🎊 Special Festival Offer!",
+    "body": "Celebrate the festive season with SpendSmart Bank! Get zero processing fees on personal loans up to ₹5 lakhs this month. Limited time offer — apply now!",
+    "icon": "bi-gift",
+    "is_read": false,
+    "created_at": "2026-08-25T11:22:27.995Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 6,
+  "fields": {
+    "recipient": [
+      "trisha"
+    ],
+    "preset": "festival_offer",
+    "title": "🎊 Special Festival Offer!",
+    "body": "Celebrate the festive season with SpendSmart Bank! Get zero processing fees on personal loans up to ₹5 lakhs this month. Limited time offer — apply now!",
+    "icon": "bi-gift",
+    "is_read": false,
+    "created_at": "2026-08-25T11:22:27.995Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 7,
+  "fields": {
+    "recipient": [
+      "sahil"
+    ],
+    "preset": "festival_offer",
+    "title": "🎊 Special Festival Offer!",
+    "body": "Celebrate the festive season with SpendSmart Bank! Get zero processing fees on personal loans up to ₹5 lakhs this month. Limited time offer — apply now!",
+    "icon": "bi-gift",
+    "is_read": false,
+    "created_at": "2026-08-25T11:22:27.995Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 8,
+  "fields": {
+    "recipient": [
+      "demouser8703"
+    ],
+    "preset": "festival_offer",
+    "title": "🎊 Special Festival Offer!",
+    "body": "Celebrate the festive season with SpendSmart Bank! Get zero processing fees on personal loans up to ₹5 lakhs this month. Limited time offer — apply now!",
+    "icon": "bi-gift",
+    "is_read": true,
+    "created_at": "2026-08-25T11:22:27.995Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 9,
+  "fields": {
+    "recipient": [
+      "demouser2623"
+    ],
+    "preset": "festival_offer",
+    "title": "🎊 Special Festival Offer!",
+    "body": "Celebrate the festive season with SpendSmart Bank! Get zero processing fees on personal loans up to ₹5 lakhs this month. Limited time offer — apply now!",
+    "icon": "bi-gift",
+    "is_read": false,
+    "created_at": "2026-08-25T11:22:27.995Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 10,
+  "fields": {
+    "recipient": [
+      "trisha"
+    ],
+    "preset": "approved",
+    "title": "Account Approved ✅",
+    "body": "Your account has been approved and ₹1000.00 has been credited. You can now send money and use all features.",
+    "icon": "bi-check-circle",
+    "is_read": false,
+    "created_at": "2026-08-25T11:22:38.243Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 11,
+  "fields": {
+    "recipient": [
+      "demouser8703"
+    ],
+    "preset": "approved",
+    "title": "Account Approved ✅",
+    "body": "Your account has been approved and ₹10000.00 has been credited. You can now send money and use all features.",
+    "icon": "bi-check-circle",
+    "is_read": false,
+    "created_at": "2026-08-25T19:18:16.656Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 12,
+  "fields": {
+    "recipient": [
+      "demouser2623"
+    ],
+    "preset": "approved",
+    "title": "Account Approved ✅",
+    "body": "Your account has been approved and ₹10000.00 has been credited. You can now send money and use all features.",
+    "icon": "bi-check-circle",
+    "is_read": false,
+    "created_at": "2026-08-25T19:18:27.555Z"
+  }
+},
+{
+  "model": "admin_dashboard.notification",
+  "pk": 13,
+  "fields": {
+    "recipient": [
+      "shreya"
+    ],
+    "preset": "loan_rejected",
+    "title": "Loan Application Update",
+    "body": "We regret to inform you that your loan application could not be approved at this time. You may apply again after 90 days or contact support for details.",
+    "icon": "bi-file-x",
+    "is_read": true,
+    "created_at": "2026-08-26T18:44:24.045Z"
+  }
+}
+]

@@ -235,6 +235,8 @@
         </div>
         {% endif %}
 
+        <div id="pwHelp" class="small mt-2" aria-live="polite"></div>
+
         <!-- Demo password hint (values already filled from stage 1's Fill Demo Data button) -->
         <div class="d-flex gap-2 mt-4">
           <button type="submit" class="btn vb-btn-primary w-100 py-2">
@@ -257,6 +259,31 @@
 </div>
 
 <script>
+// ── Live password strength message ──
+(function () {
+  const p1 = document.getElementById('regPw1'), p2 = document.getElementById('regPw2'),
+        box = document.getElementById('pwHelp');
+  function check() {
+    const v = p1.value;
+    const need = [[v.length >= 8, '8+ characters'], [/[A-Z]/.test(v), 'a capital letter'],
+      [/[a-z]/.test(v), 'a small letter'], [/\d/.test(v), 'a number'],
+      [/[^A-Za-z0-9]/.test(v), 'a symbol']].filter(r => !r[0]).map(r => r[1]);
+    const names = ['first_name', 'last_name', 'username']
+      .map(n => (document.querySelector('[name=' + n + ']')?.value || '').toLowerCase())
+      .filter(n => n.length > 2);
+    let msg = '';
+    if (/password|qwerty|12345|abcde/i.test(v) || names.some(n => v.toLowerCase().includes(n)))
+      msg = 'This password is easy to guess. Avoid your name and common words.';
+    else if (need.length) msg = 'Weak password. Add ' + need.join(', ') + '.';
+    p1.setCustomValidity(v ? msg : '');
+    p2.setCustomValidity(p2.value && p2.value !== v ? 'Passwords do not match.' : '');
+    const shown = msg || p2.validationMessage;
+    box.textContent = !v ? '' : shown || 'Strong password.';
+    box.className = 'small mt-2 ' + (shown ? 'text-danger' : 'text-success');
+  }
+  p1.addEventListener('input', check); p2.addEventListener('input', check);
+})();
+
 // ── Horizontal stepper navigation ─────────────────────────────────────────
 function goToStage(n) {
   document.querySelectorAll('.vb-stage').forEach((el, i) => {

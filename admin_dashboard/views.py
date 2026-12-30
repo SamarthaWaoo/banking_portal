@@ -1,3 +1,4 @@
+from banksuite.nav import back
 import datetime
 from decimal import Decimal
 from django.contrib import messages
@@ -179,7 +180,7 @@ def customer_detail_view(request, customer_id):
 def send_notification_view(request):
     """Send a preset or custom notification to one customer or broadcast to all."""
     if request.method != 'POST':
-        return redirect('admin_dashboard:dashboard')
+        return back(request)
 
     preset    = request.POST.get('preset', 'custom')
     recipient_id = request.POST.get('recipient_id', '').strip()   # blank = broadcast
@@ -193,7 +194,7 @@ def send_notification_view(request):
 
     if not title or not body:
         messages.error(request, "Notification title and body are required.")
-        return redirect('admin_dashboard:dashboard')
+        return back(request)
 
     from django.http import JsonResponse as JR
     if recipient_id:
@@ -217,7 +218,7 @@ def send_notification_view(request):
         if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
             return JR({'status': 'ok', 'message': msg})
 
-    return redirect('admin_dashboard:dashboard')
+    return back(request)
 
 
 @admin_required
@@ -229,8 +230,15 @@ def resolve_transaction_view(request, txn_id):
         txn.resolved = True
         txn.resolution_note = note or "Resolved by admin."
         txn.save(update_fields=['is_flagged', 'resolved', 'resolution_note'])
+        if txn.sender_account:
+            Notification.objects.create(
+                recipient=txn.sender_account.user, preset='custom',
+                title='Your transaction issue is resolved',
+                body=f"Ref {txn.reference_id}, ₹{txn.amount}: {txn.resolution_note}",
+                icon='bi-check-circle-fill',
+            )
         messages.success(request, f"Transaction {txn.reference_id} marked as resolved.")
-    return redirect('admin_dashboard:dashboard')
+    return back(request)
 
 
 @admin_required
@@ -240,7 +248,7 @@ def freeze_account_view(request, account_id):
         account.is_active = False
         account.save(update_fields=['is_active'])
         messages.success(request, f"Account {account.account_number} frozen.")
-    return redirect('admin_dashboard:dashboard')
+    return back(request)
 
 
 @admin_required
@@ -274,7 +282,7 @@ def approve_account_view(request, account_id):
                        'message': f'Account {account.account_number} approved — ₹{account.balance} credited.',
                        'account_id': account_id})
         messages.success(request, f"Account {account.account_number} approved — ₹{account.balance} credited.")
-    return HttpResponseRedirect(reverse('admin_dashboard:dashboard') + '?tab=pending#tabPendingLink')
+    return back(request)
 
 
 @admin_required
@@ -307,7 +315,7 @@ def reject_account_view(request, account_id):
                        'message': f'Account {account.account_number} rejected — please show popup modal.',
                        'account_id': account_id})
         messages.warning(request, f"Account {account.account_number} rejected — popup shown.")
-    return HttpResponseRedirect(reverse('admin_dashboard:dashboard') + '?tab=pending#tabPendingLink')
+    return back(request)
 
 
 @admin_required
@@ -315,12 +323,12 @@ def unfreeze_account_view(request, account_id):
     account = get_object_or_404(BankAccount, id=account_id)
     if account.is_rejected:                  # ← guard: rejected accounts can't be unfrozen
         messages.error(request, "This account was rejected, not frozen. It cannot be unfrozen.")
-        return redirect('admin_dashboard:dashboard')
+        return back(request)
     if request.method == 'POST':
         account.is_active = True
         account.save(update_fields=['is_active'])
         messages.success(request, f"Account {account.account_number} unfrozen.")
-    return redirect('admin_dashboard:dashboard')
+    return back(request)
 
 
 @admin_required

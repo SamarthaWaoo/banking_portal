@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — SpendSmart Bank{% endblock %}
+{% block content %}
+<div class="vb-auth-wrap">
+  <div class="container">
+    <div class="mx-auto" style="max-width:400px;position:relative;">
+
+      <div style="background:#fff;border:1px solid var(--vb-border);border-radius:14px;padding:2rem 1.75rem;box-shadow:0 8px 24px rgba(17,24,39,0.06);position:relative;">
+
+        <span class="badge" style="position:absolute;top:16px;right:16px;background:#FEF2F2;color:var(--vb-danger);font-size:0.68rem;font-weight:600;padding:0.25rem 0.6rem;">
+          STAFF ONLY
+        </span>
+
+        <div style="width:40px;height:40px;border-radius:9px;background:#F3E8FF;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+          <i class="bi bi-shield-lock-fill" style="color:var(--vb-navy);font-size:1.1rem;"></i>
+        </div>
+
+        <h4 class="fw-bold mb-1" style="color:#111827;">Welcome back, Admin</h4>
+        <p class="text-muted small mb-4">Sign in to access the operations dashboard</p>
+
+        {% if error %}
+        <div class="alert vb-alert-error mb-3">
+          <i class="bi bi-exclamation-triangle"></i> {{ error }}
+        </div>
+        {% endif %}
+        {% if messages %}
+        <div class="alert vb-alert-error mb-3">
+          {% for message in messages %}
+            <i class="bi bi-exclamation-triangle"></i> {{ message }}
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Admin Username</label>
+            <input type="text" name="username" class="form-control" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <div class="input-group">
+              <input type="password" name="password" id="adminPw"
+                     class="form-control" required>
+              <button type="button" class="btn btn-outline-secondary eye-toggle"
+                      data-target="adminPw" tabindex="-1">
+                <i class="bi bi-eye-slash"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn vb-btn-primary w-100 py-2 mb-3">
+            <i class="bi bi-shield-lock"></i> Login as Admin
+          </button>
+        </form>
+
+        <p class="text-center small mb-0">
+          <a href="{% url 'accounts:admin_register' %}">Create admin account</a>
+          &nbsp;·&nbsp;
+          <a href="{% url 'accounts:login' %}">Customer login</a>
+        </p>
+
+        <div class="text-center mt-3 pt-3" style="border-top:1px solid #F3F4F6;">
+          <span class="text-muted" style="font-size:0.72rem;">
+            <i class="bi bi-lock"></i> Session logged for audit &middot; Restricted to authorised staff
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.eye-toggle').forEach(btn => {
+  btn.addEventListener('click', function () {
+    const field = document.getElementById(this.dataset.target);
+    const icon  = this.querySelector('i');
+    if (field.type === 'password') {
+      field.type = 'text';
+      icon.classList.remove('bi-eye-slash');
+      icon.classList.add('bi-eye');
+    } else {
+      field.type = 'password';
+      icon.classList.remove('bi-eye');
+      icon.classList.add('bi-eye-slash');
+    }
+  });
+});
+</script>
+{% endblock %}

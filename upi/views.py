@@ -128,7 +128,6 @@ def dashboard_view(request):
     # Notifications for this user — count unread BEFORE slicing
     notifs_qs    = Notification.objects.filter(recipient=request.user).order_by('-created_at')
     unread_count = notifs_qs.filter(is_read=False).count()
-    notifs_qs.filter(is_read=False).update(is_read=True)
     notifications = notifs_qs[:10]
 
     has_transactions = recent_txns.exists()
@@ -241,6 +240,8 @@ def notifications_unread_count(request):
     and fetch_notifications is called."""
     from admin_dashboard.models import Notification
     from django.http import JsonResponse
+    from loans.reminders import send_due_reminders
+    send_due_reminders(request.user)
     unread = Notification.objects.filter(recipient=request.user, is_read=False).count()
     return JsonResponse({'unread_count': unread})
 

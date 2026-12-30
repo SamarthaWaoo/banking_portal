@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SpendSmart Bank{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h4 class="vb-section-title mb-4">Welcome, {{ user.first_name|default:user.username }}</h4>
+
+  {% if pending_accounts %}
+  <div class="alert alert-warning d-flex align-items-start gap-3 mb-4" role="alert">
+    <i class="bi bi-hourglass-split fs-4 mt-1 text-warning"></i>
+    <div>
+      <div class="fw-semibold">Account Pending Approval</div>
+      <div class="small">
+        Your account is awaiting admin review. Once approved, your initial deposit of
+        <strong>₹{{ pending_accounts.0.requested_balance }}</strong> will be credited
+        and you'll be able to transact freely.
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if newly_approved %}
+  <div class="alert alert-success d-flex align-items-start gap-3 mb-4" role="alert">
+    <i class="bi bi-check-circle-fill fs-4 mt-1 text-success"></i>
+    <div>
+      <div class="fw-semibold">Account Approved</div>
+      <div class="small">
+        Your account has been approved and <strong>₹{{ newly_approved.balance }}</strong>
+        has been credited. You can now send money, apply for loans, and use all features.
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Account type tabs — only rendered if user has more than one account type -->
+  {% if accounts|length > 1 %}
+  <div class="vb-acc-tabs">
+    {% for acc in accounts %}
+    <a href="#acc-{{ acc.id }}" class="vb-acc-tab {% if forloop.first %}active{% endif %}">
+      {{ acc.get_account_type_display }}
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% for acc in accounts %}
+  <div id="acc-{{ acc.id }}">
+    {% if acc.is_approved %}
+    <!-- Balance strip -->
+    <div class="vb-balance-strip">
+      <div>
+        <div class="label">{{ acc.get_account_type_display }} account</div>
+        <div class="acc-meta">
+          {{ acc.account_number|slice:":4" }} XXXX XXXX {{ acc.account_number|slice:"10:" }}
+          &nbsp;&middot;&nbsp; UPI: {{ acc.upi_id }}
+        </div>
+      </div>
+      <div class="text-end">
+        <div class="label">Available balance</div>
+        <div class="amount">₹{{ acc.balance }}</div>
+      </div>
+      <div>
+        <button type="button" class="btn vb-btn-outline btn-sm"
+                data-bs-toggle="modal" data-bs-target="#addAmountModal{{ acc.id }}">
+          <i class="bi bi-plus-circle"></i> Add Amount
+        </button>
+      </div>
+    </div>
+
+    <!-- Add Amount Modal -->
+    <div class="modal fade" id="addAmountModal{{ acc.id }}" tabindex="-1"
+         aria-labelledby="addAmountLabel{{ acc.id }}" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h6 class="modal-title fw-semibold" id="addAmountLabel{{ acc.id }}">
+              <i class="bi bi-plus-circle text-success"></i> Add Money to Account
+            </h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <form method="post" action="{% url 'upi:add_amount' %}">
+            {% csrf_token %}
+            <input type="hidden" name="account_id" value="{{ acc.id }}">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Amount to Add (₹)</label>
+                <div class="input-group">
+                  <span class="input-group-text fw-bold">₹</span>
+                  <input type="number" name="amount" class="form-control form-control-lg"
+                         placeholder="0" min="1" step="1" required inputmode="numeric">
+                </div>
+                <div class="form-text">Current balance: ₹{{ acc.balance }}</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn vb-btn-primary">
+                <i class="bi bi-plus-circle"></i> Add Money
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    {% else %}
+    <!-- Pending account strip -->
+    <div class="vb-balance-strip" style="border-color:#FDE68A;">
+      <div>
+        <div class="label">{{ acc.get_account_type_display }} account — pending approval</div>
+        <div class="acc-meta">{{ acc.account_number|slice:":4" }} XXXX XXXX {{ acc.account_number|slice:"10:" }}</div>
+      </div>
+      <div class="text-end">
+        <div class="label">Requested deposit</div>
+        <div class="amount" style="font-size:1.1rem;">₹{{ acc.requested_balance }}</div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% empty %}
+  <div class="vb-data-card p-4 text-center text-muted mb-4">No accounts linked yet.</div>
+  {% endfor %}
+
+  <!-- Quick actions -->
+  <div class="vb-tile-grid">
+    <a href="{% url 'upi:send_money' %}" class="vb-tile">
+      <i class="bi bi-send-fill"></i> Send Money
+    </a>
+    <a href="{% url 'upi:transactions' %}" class="vb-tile">
+      <i class="bi bi-clock-history"></i> History
+    </a>
+    <a href="{% url 'loans:my_loans' %}" class="vb-tile">
+      <i class="bi bi-cash-coin"></i> My Loans
+    </a>
+    <a href="{% url 'upi:download_statement' %}" class="vb-tile">
+      <i class="bi bi-file-earmark-arrow-down"></i> Statement
+    </a>
+  </div>
+
+  <!-- Recent Transactions -->
+  <div class="vb-data-card mb-4">
+    <div class="head">
+      <span class="title">Recent transactions</span>
+      <a href="{% url 'upi:transactions' %}">View all</a>
+    </div>
+    {% if recent_txns %}
+    <table class="vb-table-dense">
+      <thead>
+        <tr><th>Date</th><th>Reference</th><th>Details</th><th>Amount</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for t in recent_txns %}
+        <tr>
+          <td class="text-muted">{{ t.timestamp|date:"d M Y" }}</td>
+          <td class="text-muted">{{ t.reference_id }}</td>
+          <td>
+            {% if t.sender_account.user == user %}
+              <i class="bi bi-arrow-up-circle text-danger"></i> Sent {{ t.note|default:"" }}
+            {% else %}
+              <i class="bi bi-arrow-down-circle text-success"></i> Received {{ t.note|default:"" }}
+            {% endif %}
+          </td>
+          <td class="fw-semibold {% if t.sender_account.user == user %}text-danger{% else %}text-success{% endif %}">
+            {% if t.sender_account.user == user %}-{% else %}+{% endif %}₹{{ t.amount }}
+          </td>
+          <td>
+            <span class="vb-badge badge-status-{{ t.status }}">{{ t.status }}</span>
+            {% if t.is_flagged %}<span class="badge bg-warning text-dark ms-1">Flagged</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="p-4 text-muted small">
+      No transactions yet. <a href="{% url 'upi:send_money' %}">Send your first payment</a>.
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Notifications -->
+  {% if notifications %}
+  <div class="vb-data-card">
+    <div class="head">
+      <span class="title"><i class="bi bi-bell"></i> Notifications</span>
+      {% if unread_count %}<span class="badge bg-danger">{{ unread_count }} new</span>{% endif %}
+    </div>
+    <div class="p-2">
+      {% for n in notifications %}
+      <div class="d-flex gap-3 border-bottom py-2 px-2 {% if not n.is_read %}bg-light rounded{% endif %}">
+        <i class="bi {{ n.icon }} fs-5 text-muted mt-1 flex-shrink-0"></i>
+        <div>
+          <div class="fw-semibold small">{{ n.title }}</div>
+          <div class="text-muted small">{{ n.body }}</div>
+          <div class="text-muted" style="font-size:0.72rem;">{{ n.created_at|date:"d M Y, H:i" }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

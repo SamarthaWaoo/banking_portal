@@ -55,9 +55,7 @@
                 {% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}
                 {% for field in form %}
                   {% for e in field.errors %}
-                    {% if field.name != 'password1' and field.name != 'password2' %}
                     <div>{{ field.label }}: {{ e }}</div>
-                    {% endif %}
                   {% endfor %}
                 {% endfor %}
               </div>

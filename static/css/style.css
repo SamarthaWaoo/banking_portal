@@ -679,3 +679,13 @@ body.vb-admin-body-shell { background: var(--vb-bg); }
   .vb-admin-topbar { padding: 0.7rem 1rem; }
   .vb-admin-profile-meta { display: none; }
 }
+/* Sidebar: full height, a single scroll area, footer never cut off */
+.vb-sidebar { bottom: 0; height: auto; scrollbar-width: thin; scrollbar-color: #2a3352 transparent; }
+.vb-sidebar > * { flex-shrink: 0; }
+.vb-sidebar .vb-sidebar-nav { flex: 0 0 auto; overflow: visible; }
+.vb-sidebar .vb-sidebar-footer { margin-top: auto; }
+
+/* Logout stays visible however far the sidebar is scrolled or zoomed */
+.vb-sidebar .vb-sidebar-footer { position: sticky; bottom: 0; z-index: 2; background: #0f1424; }
+.vb-notif-wrap { position: relative; }
+.vb-notif-dot { width: 11px; height: 11px; top: 3px; right: 4px; background: #dc2626; }

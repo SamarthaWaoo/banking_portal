@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block title %}SpendSmart Bank — Banking Made Simple{% endblock %}
+{% block content %}
+
+<!-- ── Promo Hero Banner ────────────────────────────────────────── -->
+<section style="background:linear-gradient(135deg,#4C1D95,#7C3AED);color:#fff;padding:2.6rem 0;">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <div style="font-size:0.72rem;letter-spacing:1.5px;opacity:0.85;text-transform:uppercase;margin-bottom:0.5rem;">
+          Digital Savings Account
+        </div>
+        <h1 style="font-size:1.9rem;font-weight:700;margin-bottom:0.6rem;">
+          Banking that moves as fast as your life.
+        </h1>
+        <p style="opacity:0.85;font-size:0.95rem;margin-bottom:1.2rem;">
+          Zero-fee transfers. Instant UPI. Loans in minutes.
+        </p>
+        {% if user.is_authenticated %}
+          <a href="{% url 'upi:dashboard' %}" class="btn btn-light fw-semibold px-4 py-2" style="color:#4C1D95;">
+            Go to Dashboard
+          </a>
+        {% else %}
+          <a href="{% url 'accounts:register' %}" class="btn btn-light fw-semibold px-4 py-2" style="color:#4C1D95;">
+            Open Free Account
+          </a>
+          <a href="{% url 'accounts:login' %}" class="btn px-4 py-2 ms-2" style="border:1px solid rgba(255,255,255,0.5);color:#fff;">
+            Login
+          </a>
+        {% endif %}
+      </div>
+      <div class="col-lg-4 d-none d-lg-flex justify-content-end">
+        <i class="bi bi-bank2" style="font-size:5rem;opacity:0.25;"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Quick action icons row ───────────────────────────────────── -->
+<div class="container" style="margin-top:1.5rem;">
+  <div class="vb-data-card" style="border-radius:10px;">
+    <div class="p-3" style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.5rem;">
+
+      <a href="{% if user.is_authenticated %}{% url 'upi:send_money' %}{% else %}{% url 'accounts:login' %}{% endif %}"
+         class="text-center text-decoration-none">
+        <div style="width:44px;height:44px;border-radius:50%;background:#F3E8FF;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;">
+          <i class="bi bi-send-fill" style="color:var(--vb-navy);font-size:1.1rem;"></i>
+        </div>
+        <div class="small" style="color:#374151;">Send Money</div>
+      </a>
+
+      <a href="{% if user.is_authenticated %}{% url 'loans:apply' %}{% else %}{% url 'accounts:login' %}{% endif %}"
+         class="text-center text-decoration-none">
+        <div style="width:44px;height:44px;border-radius:50%;background:#F3E8FF;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;">
+          <i class="bi bi-cash-coin" style="color:var(--vb-navy);font-size:1.1rem;"></i>
+        </div>
+        <div class="small" style="color:#374151;">Loans</div>
+      </a>
+
+      <a href="{% if user.is_authenticated %}{% url 'upi:transactions' %}{% else %}{% url 'accounts:login' %}{% endif %}"
+         class="text-center text-decoration-none">
+        <div style="width:44px;height:44px;border-radius:50%;background:#F3E8FF;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;">
+          <i class="bi bi-clock-history" style="color:var(--vb-navy);font-size:1.1rem;"></i>
+        </div>
+        <div class="small" style="color:#374151;">Transactions</div>
+      </a>
+
+      <a href="{% url 'accounts:register' %}" class="text-center text-decoration-none">
+        <div style="width:44px;height:44px;border-radius:50%;background:#F3E8FF;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;">
+          <i class="bi bi-person-vcard" style="color:var(--vb-navy);font-size:1.1rem;"></i>
+        </div>
+        <div class="small" style="color:#374151;">KYC</div>
+      </a>
+
+      <a href="{% url 'accounts:admin_login' %}" class="text-center text-decoration-none">
+        <div style="width:44px;height:44px;border-radius:50%;background:#F3E8FF;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;">
+          <i class="bi bi-shield-lock" style="color:var(--vb-navy);font-size:1.1rem;"></i>
+        </div>
+        <div class="small" style="color:#374151;">Admin Panel</div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── Stat strip ───────────────────────────────────────────────── -->
+<div class="container" style="margin-top:2rem;">
+  <div class="vb-stat-strip row g-0 text-center py-3" style="margin-top:0;">
+    <div class="col-6 col-md-3 py-2 border-end">
+      <div class="stat-num">₹0 Fee</div>
+      <div class="stat-label">on all transfers</div>
+    </div>
+    <div class="col-6 col-md-3 py-2 border-end">
+      <div class="stat-num">Instant</div>
+      <div class="stat-label">UPI settlement</div>
+    </div>
+    <div class="col-6 col-md-3 py-2 border-end">
+      <div class="stat-num">4 Types</div>
+      <div class="stat-label">of loans available</div>
+    </div>
+    <div class="col-6 col-md-3 py-2">
+      <div class="stat-num">256-bit</div>
+      <div class="stat-label">PIN-secured transfers</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Services (two-column promo cards) ───────────────────────── -->
+<section class="container py-5">
+  <div class="mb-3">
+    <div class="vb-eyebrow mb-1">Explore</div>
+    <h5 class="fw-bold" style="color:#111827;">Our Services</h5>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="vb-card p-4 h-100">
+        <i class="bi bi-cash-coin" style="font-size:1.4rem;color:var(--vb-navy);"></i>
+        <h6 class="fw-semibold mt-2 mb-1">Personal &amp; Home Loans</h6>
+        <p class="text-muted small mb-0">
+          Apply for personal, home, car, or education loans. Instant eligibility check with full EMI breakdown before you apply.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="vb-card p-4 h-100">
+        <i class="bi bi-send-fill" style="font-size:1.4rem;color:var(--vb-navy);"></i>
+        <h6 class="fw-semibold mt-2 mb-1">UPI Transfers</h6>
+        <p class="text-muted small mb-0">
+          PIN-secured, zero-fee transfers that settle instantly to any SpendSmart Bank account.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="vb-card p-4 h-100">
+        <i class="bi bi-shield-check" style="font-size:1.4rem;color:var(--vb-navy);"></i>
+        <h6 class="fw-semibold mt-2 mb-1">PIN Lockout Protection</h6>
+        <p class="text-muted small mb-0">
+          3 wrong PINs locks transfers for 5 minutes. Every failed attempt is flagged for admin review.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="vb-card p-4 h-100">
+        <i class="bi bi-clock-history" style="font-size:1.4rem;color:var(--vb-navy);"></i>
+        <h6 class="fw-semibold mt-2 mb-1">Full Transaction History</h6>
+        <p class="text-muted small mb-0">
+          Filter by status, see balance after each transaction, and download a PDF statement anytime.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="vb-card p-4 h-100">
+        <i class="bi bi-person-vcard" style="font-size:1.4rem;color:var(--vb-navy);"></i>
+        <h6 class="fw-semibold mt-2 mb-1">Simulated KYC</h6>
+        <p class="text-muted small mb-0">
+          PAN and Aadhaar format validation on sign-up, unique Customer ID, and avatar generation.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="vb-card p-4 h-100">
+        <i class="bi bi-shield-lock" style="font-size:1.4rem;color:var(--vb-navy);"></i>
+        <h6 class="fw-semibold mt-2 mb-1">Admin Operations Panel</h6>
+        <p class="text-muted small mb-0">
+          Staff can view all transactions, resolve failures, freeze/unfreeze accounts, and review an audit log.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────────── -->
+{% if not user.is_authenticated %}
+<section style="background:#111827;color:#fff;" class="py-5">
+  <div class="container text-center">
+    <h3 class="fw-bold mb-3">Ready to get started?</h3>
+    <p class="text-white-50 mb-4">
+      Open your free simulated savings account in under two minutes.
+    </p>
+    <a href="{% url 'accounts:register' %}" class="btn vb-btn-primary px-5 py-2">
+      Open Free Account
+    </a>
+  </div>
+</section>
+{% endif %}
+
+<!-- ── Disclaimer ─────────────────────────────────────────────────── -->
+<div class="container my-4">
+  <div class="alert vb-alert-warning small mb-0" role="alert">
+    <i class="bi bi-info-circle"></i>
+    <strong>Simulation only.</strong> SpendSmart Bank is a demo project.
+    No real money, KYC verification, or banking services are involved.
+    PAN and Aadhaar numbers are format-validated only — never sent anywhere.
+  </div>
+</div>
+
+{% endblock %}

@@ -66,6 +66,12 @@ class CustomUser(AbstractUser):
     def is_pin_locked(self):
         return bool(self.pin_locked_until and timezone.now() < self.pin_locked_until)
 
+    def pin_lock_remaining_seconds(self):
+        """Seconds left on the PIN lockout (0 when not locked)."""
+        if not self.is_pin_locked():
+            return 0
+        return max(0, int((self.pin_locked_until - timezone.now()).total_seconds()))
+
     def register_failed_pin(self):
         self.failed_pin_attempts += 1
         if self.failed_pin_attempts >= self.MAX_PIN_ATTEMPTS:

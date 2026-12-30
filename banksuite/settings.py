@@ -12,26 +12,7 @@ try:
     from dotenv import load_dotenv
     load_dotenv(BASE_DIR / ".env")
 except ImportError:
-    pass  # dotenv not installed — env vars must be set another way (production)
-
-
-# Auto-load .env if python-dotenv is installed (local development)
-try:
-    from dotenv import load_dotenv
-    load_dotenv(BASE_DIR / ".env")
-except ImportError:
-    pass  # dotenv not installed
-
-from pathlib import Path
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-# Auto-load .env if python-dotenv is installed (local development)
-try:
-    from dotenv import load_dotenv
-    load_dotenv(BASE_DIR / ".env")
-except ImportError:
-    pass  # dotenv not installed — env vars must be set another way (production)
+    pass  # dotenv not installed - env vars must be set another way (production)
 
 
 # ---------------------------------------------------------------------------
@@ -95,10 +76,10 @@ TEMPLATES = [
 WSGI_APPLICATION = 'banksuite.wsgi.application'
 
 # ---------------------------------------------------------------------------
-# DATABASE — MySQL (with SQLite fallback when DB_ENGINE is not set)
+# DATABASE — SQLite by default; set DB_ENGINE=mysql or postgres in .env to switch
 # ---------------------------------------------------------------------------
-# DB_ENGINE choices: mysql (default) | postgres | sqlite3
-_db_engine = os.environ.get('DB_ENGINE', 'mysql').lower()
+# DB_ENGINE choices: sqlite3 (default) | mysql | postgres
+_db_engine = os.environ.get('DB_ENGINE', 'sqlite3').lower()
 
 # PostgreSQL via DATABASE_URL (Render / Railway / Heroku)
 _database_url = os.environ.get('DATABASE_URL', '')
@@ -130,7 +111,7 @@ elif _db_engine == 'postgres':
         }
     }
 
-else:  # mysql (default)
+else:  # mysql (needs: pip install mysqlclient)
     DATABASES = {
         'default': {
             'ENGINE':   'django.db.backends.mysql',
@@ -157,6 +138,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+    {'NAME': 'accounts.validators.StrongPasswordValidator'},
 ]
 
 LOGIN_URL           = 'accounts:login'

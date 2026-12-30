@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Loan {{ loan.application_id }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="vb-data-card mb-4">
+    <div class="p-4">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+          <h5 class="vb-section-title mb-1">{{ loan.get_loan_type_display }} — {{ loan.application_id }}</h5>
+          <div class="text-muted small">Applied on {{ loan.applied_at|date:"d M Y, H:i" }}</div>
+        </div>
+        <span class="vb-badge badge-status-{{ loan.status }} fs-6">{{ loan.get_status_display }}</span>
+      </div>
+    </div>
+
+    <table class="vb-table-dense mb-0">
+      <tbody>
+        <tr><td class="text-muted">Loan Amount</td><td class="fw-semibold">₹{{ loan.loan_amount }}</td></tr>
+        <tr><td class="text-muted">Interest Rate</td><td class="fw-semibold">{{ loan.interest_rate }}% p.a.</td></tr>
+        <tr><td class="text-muted">Tenure</td><td class="fw-semibold">{{ loan.tenure_months }} months</td></tr>
+        <tr><td class="text-muted">Monthly EMI</td><td class="fw-semibold">₹{{ loan.emi_amount }}</td></tr>
+        <tr><td class="text-muted">DTI Ratio</td><td class="fw-semibold">{{ loan.dti_ratio }}%</td></tr>
+        <tr><td class="text-muted">Credit Score</td><td class="fw-semibold">{{ loan.credit_score }}</td></tr>
+        {% if schedule %}
+        <tr><td class="text-muted">Total Interest Payable</td><td class="fw-semibold">₹{{ total_interest }}</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <div class="p-3">
+      <div class="alert {% if loan.status == 'APPROVED' %}vb-alert-success{% else %}vb-alert-error{% endif %} mb-0">
+        <strong>Decision reason:</strong> {{ loan.decision_reason }}
+      </div>
+    </div>
+  </div>
+
+  {% if schedule %}
+  <div class="vb-data-card">
+    <div class="head">
+      <span class="title">Amortization schedule</span>
+    </div>
+    <div style="max-height: 460px; overflow-y: auto;">
+      <table class="vb-table-dense mb-0">
+        <thead style="position: sticky; top: 0; background:#fff;">
+          <tr><th>Month</th><th>EMI (₹)</th><th>Principal (₹)</th><th>Interest (₹)</th><th>Balance (₹)</th></tr>
+        </thead>
+        <tbody>
+          {% for row in schedule %}
+          <tr>
+            <td class="text-muted">{{ row.month }}</td>
+            <td>{{ row.emi }}</td>
+            <td>{{ row.principal }}</td>
+            <td>{{ row.interest }}</td>
+            <td>{{ row.balance }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

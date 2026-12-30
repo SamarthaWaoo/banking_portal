@@ -57,6 +57,8 @@ class LoanApplication(models.Model):
     defaulted_at = models.DateTimeField(null=True, blank=True)
     outstanding_balance = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal('0.00'))
     repayments_made = models.IntegerField(default=0)
+    principal_paid = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal('0.00'))
+    interest_paid = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal('0.00'))
     # Tracks which day-threshold (10/5/3/1) reminder was last sent for the
     # CURRENT due month, so the reminder command never sends the same
     # threshold twice. Reset to None whenever a payment is made, so the
@@ -157,10 +159,23 @@ class LoanApplication(models.Model):
             )
         return account is not None
 
+    def interest_due(self):
+        return (Decimal(self.outstanding_balance) * Decimal(self.interest_rate or 0) / 1200).quantize(Decimal('0.01'))
+
+    def next_emi_amount(self):
+        emi = Decimal(str(self.emi_amount or self.calculate_emi())).quantize(Decimal('0.01'))
+        payoff = self.outstanding_balance + self.interest_due()
+        last = self.repayments_made + 1 >= self.tenure_months
+        return payoff if last or payoff < emi else emi
+
     def make_repayment(self, amount):
         """Reduce outstanding balance when EMI is paid."""
         if self.status == 'DISBURSED' and self.outstanding_balance > 0:
-            self.outstanding_balance -= Decimal(amount)
+            interest = self.interest_due()
+            principal = Decimal(amount) - interest
+            self.principal_paid += principal
+            self.interest_paid += interest
+            self.outstanding_balance -= principal
             self.repayments_made += 1
             self.last_reminder_days = None  # fresh reminder cycle for the new due month
             if self.outstanding_balance <= 0:
@@ -228,6 +243,21 @@ class LoanApplication(models.Model):
         if self.repayments_made >= self.tenure_months:
             return None
         return self._add_months(self.disbursed_at, self.repayments_made + 1).date()
+
+    @property
+    def repayment_state(self):
+        """(label, colour) for the admin loan list."""
+        if self.status == 'APPROVED':
+            return 'Waiting for disbursal', 'secondary'
+        if self.status == 'CLOSED':
+            return 'Fully paid', 'success'
+        due = self.get_next_due_date()
+        if not due:
+            return '—', 'secondary'
+        paid = f'{self.repayments_made}/{self.tenure_months} paid'
+        if due < timezone.localdate():
+            return f'{paid} · OVERDUE since {due:%d %b %Y}', 'danger'
+        return f'{paid} · next due {due:%d %b %Y}', 'warning'
 
     def __str__(self):
         return f"{self.application_id} - {self.user.username} - {self.status}"
