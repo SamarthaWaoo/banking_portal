@@ -6,3 +6,4 @@ staticfiles/
 .env
 *.log
 .DS_Store
+datadump.json
